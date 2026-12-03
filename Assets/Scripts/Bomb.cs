@@ -10,6 +10,8 @@ public class Bomb : NetworkBehaviour
     [field: SerializeField] public float aoeRadius { get; private set; }
     [field: SerializeField] public float timer { get; private set; } = 3f;
 
+    private GameObject Explosion;
+
     Rigidbody2D rb;
 
     private Controls controls;
@@ -17,6 +19,7 @@ public class Bomb : NetworkBehaviour
     {
         controls = new Controls();
         rb = GetComponent<Rigidbody2D>();
+        Explosion = Resources.Load<GameObject>("Explosion");
     }
 
     public override void OnNetworkSpawn()
@@ -40,6 +43,7 @@ public class Bomb : NetworkBehaviour
     private void Explode()
     {
         if (!IsServer) return;
+
         Collider2D[] collider = Physics2D.OverlapCircleAll(transform.position, aoeRadius);
 
         foreach (Collider2D col in collider)
@@ -52,6 +56,7 @@ public class Bomb : NetworkBehaviour
                 hp.TakeDamageRpc(damage);
             }
         }
+        ExplosionAnimClientRpc(transform.position, new Vector3 (aoeRadius, aoeRadius, 1f));
         NetworkObject.Despawn(true);
     }
 
@@ -59,5 +64,15 @@ public class Bomb : NetworkBehaviour
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, aoeRadius);
+    }
+
+    // This handles the explosion animation, which is purely client-side.
+    [Rpc(SendTo.ClientsAndHost)]
+    private void ExplosionAnimClientRpc(Vector2 blastPosition, Vector3 radius)
+    {
+        if (Explosion == null) { return; };
+
+        GameObject ExplosionAnim = Instantiate(Explosion, blastPosition, transform.rotation);
+        ExplosionAnim.GetComponent<ExplodeAnimation>().peakRadius = radius;
     }
 }
