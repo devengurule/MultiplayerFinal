@@ -308,7 +308,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
   ShowTopMostFoldoutHeaderGroup: 1
-  MaxHp: 1
+  MaxHp: 6
 --- !u!114 &8976808036444554366
 MonoBehaviour:
   m_ObjectHideFlags: 0

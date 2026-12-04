@@ -38,6 +38,8 @@ public class HPController : NetworkBehaviour
     [Rpc(SendTo.Owner)]
     public void TakeDamageRpc(int amount)
     {
+        if (SceneManager.GetActiveScene().name == "LobbyScene") return;
+
         hp -= amount;
 
         if (hp <= 0)
