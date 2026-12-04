@@ -3,7 +3,6 @@ using System.Threading.Tasks;
 using Unity.Services.Authentication;
 using Unity.Services.Core;
 using Unity.Services.Multiplayer;
-using Unity.Tutorials.Editor;
 using UnityEngine;
 
 public class ConnectionManager : MonoBehaviour
@@ -81,7 +80,7 @@ public class ConnectionManager : MonoBehaviour
 
     public async Task JoinSession(string sessionCode)
     {
-        if (sessionCode.IsNullOrWhiteSpace()) return;
+        if (string.IsNullOrEmpty(sessionCode)) return;
 
         // Do not continue if the player is already atempting to host or if the network manager is running
         if (isBusy || CurrentSession != null) return;
