@@ -5,6 +5,8 @@ using UnityEngine.UI;
 
 public class LobbyUI : NetworkBehaviour
 {
+    [SerializeField] private GameObject LoadingScreen;
+
     [Header("Host Stuff")]
     [SerializeField] private GameObject StartGame;
     [SerializeField] private GameObject StartGameGrey;
@@ -19,11 +21,10 @@ public class LobbyUI : NetworkBehaviour
 
     private void OnEnable()
     {
-        StartGame.SetActive(false);
-        RoomCode.SetActive(false);
-        ReadyUnready.SetActive(false);
+        LoadingScreen.SetActive(true);
 
         ConnectionManager.OnSessionCodeGenerated += UpdateRoomCode;
+        GameManager.instance.JoinedRoom += EnteredLobby;
         LobbyManager.ReadyChanged += UpdatedIsReady;
         LobbyManager.AllReadyChanged += UpdateStartGame;
     }
@@ -31,13 +32,23 @@ public class LobbyUI : NetworkBehaviour
     private void OnDisable()
     {
         ConnectionManager.OnSessionCodeGenerated -= UpdateRoomCode;
+        GameManager.instance.JoinedRoom -= EnteredLobby;
         LobbyManager.ReadyChanged -= UpdatedIsReady;
         LobbyManager.AllReadyChanged -= UpdateStartGame;
     }
 
-    public override void OnNetworkSpawn()
+    private void EnteredLobby()
     {
-        if (!IsHost)
+        LoadingScreen.SetActive(false);
+
+        if (IsHost)
+        {
+            StartGame.SetActive(true);
+            RoomCode.SetActive(true);
+            StartGameGrey.SetActive(false);
+            ReadyUnready.SetActive(false);
+        }
+        else
         {
             StartGame.SetActive(false);
             RoomCode.SetActive(false);
@@ -51,11 +62,6 @@ public class LobbyUI : NetworkBehaviour
     private void UpdateRoomCode(string code)
     {
         RoomCodeText.text = code;
-
-        StartGame.SetActive(true);
-        RoomCode.SetActive(true);
-        StartGameGrey.SetActive(false);
-        ReadyUnready.SetActive(false);
     }
 
     private void UpdatedIsReady(bool ready)
@@ -78,15 +84,11 @@ public class LobbyUI : NetworkBehaviour
     {
         if (ready)
         {
-            Debug.Log("All is ready");
-
             StartGameGrey.SetActive(false);
             StartGame.GetComponent<Button>().enabled = true;
         }
         else
         {
-            Debug.Log("Not all is ready");
-
             StartGameGrey.SetActive(true);
             StartGame.GetComponent<Button>().enabled = false;
         }
@@ -95,5 +97,9 @@ public class LobbyUI : NetworkBehaviour
     public void ToggleReady()
     {
         GameManager.instance.lobbyManager.ToggleIsReady();
+    }
+    public void LeaveGame()
+    {
+        GameManager.instance.Leave();
     }
 }

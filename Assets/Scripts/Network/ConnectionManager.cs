@@ -7,7 +7,7 @@ using UnityEngine;
 
 public class ConnectionManager : MonoBehaviour
 {
-    public static ConnectionManager instance {  get; private set; }
+    //public static ConnectionManager instance {  get; private set; }
     public event Action OnSessionJoined;
     public event Action OnSessionLeft;
     public static event Action<string> OnSessionCodeGenerated;
@@ -18,17 +18,6 @@ public class ConnectionManager : MonoBehaviour
     public ISession CurrentSession { get; private set; }
     private bool isBusy;
     private const int MAX_PLAYERS = 20;
-
-    private void Awake()
-    {
-        if (instance != null && instance == this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-
-        instance = this;
-    }
 
     private void Start()
     {
@@ -205,8 +194,8 @@ public class ConnectionManager : MonoBehaviour
         }
     }
 
-    private void OnDestroy()
-    {
-        if (instance == this) instance = null;
-    }
+    //private void OnDestroy()
+    //{
+    //    if (instance == this) instance = null;
+    //}
 }

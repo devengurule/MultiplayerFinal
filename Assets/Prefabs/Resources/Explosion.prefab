@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6503602723440654033}
   - component: {fileID: 4926651672741924590}
   - component: {fileID: 5051818792915216126}
+  - component: {fileID: 4685581830924642756}
   m_Layer: 0
   m_Name: Explosion
   m_TagString: Untagged
@@ -105,4 +106,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a997be7e9a37bc947931a933be54bf12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExplodeAnimation
-  radius: 2
+  peakRadius: {x: 1, y: 1}
+  expandDuration: 0.25
+  totalLifetime: 1.5
+--- !u!114 &4685581830924642756
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3678237336585039618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 1746751703
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 0
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0

@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using Unity.Netcode;
 using UnityEngine;
@@ -6,7 +7,7 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance { get; private set; }
-
+    public event Action JoinedRoom; 
     [SerializeField] private GameObject playerPrefab;
     [SerializeField] private TMP_InputField roomCodeInput;
     [SerializeField] private TMP_InputField usernameInput;
@@ -30,7 +31,7 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        session = ConnectionManager.instance;
+        session = GetComponent<ConnectionManager>();
 
         session.OnSessionJoined += EnterRoom;
         session.OnSessionLeft += SessionLeft;
@@ -96,20 +97,20 @@ public class GameManager : MonoBehaviour
         {
             await session.LeaveSession();
         }
-        catch
+        catch (Exception ex)
         {
-            Debug.Log("[GAMEMANAGER] Failed to leave session");
+            Debug.Log($"[GAMEMANAGER] Failed to leave session: {ex}");
         }
     }
 
     private void EnterRoom()
     {
-        Debug.Log("Entered Room");
+        JoinedRoom?.Invoke();
     }
 
     private void SessionLeft()
     {
-        Debug.Log("Leaving");
+        SceneManager.LoadScene("MainScene");
     }
 
     private void OnClientConnected(ulong clientId)

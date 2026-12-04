@@ -9,15 +9,11 @@ public class Bomb : NetworkBehaviour
     [field: SerializeField] public float knockbackForce { get; private set; }
     [field: SerializeField] public float aoeRadius { get; private set; }
     [field: SerializeField] public float timer { get; private set; } = 3f;
-
     private GameObject Explosion;
+    private Rigidbody2D rb;
 
-    Rigidbody2D rb;
-
-    private Controls controls;
     private void Awake()
     {
-        controls = new Controls();
         rb = GetComponent<Rigidbody2D>();
         Explosion = Resources.Load<GameObject>("Explosion");
     }

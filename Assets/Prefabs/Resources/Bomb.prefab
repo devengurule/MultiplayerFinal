@@ -10,10 +10,11 @@ GameObject:
   m_Component:
   - component: {fileID: 296216786650237080}
   - component: {fileID: 5642138531251956246}
+  - component: {fileID: 1811149977675575869}
   - component: {fileID: 305122427851340480}
   - component: {fileID: 3951705273870878216}
   - component: {fileID: 4441026394187529580}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Bomb
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -64,6 +65,42 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!58 &1811149977675575869
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1330977677116165889}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 8
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.3
 --- !u!114 &305122427851340480
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -103,7 +140,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a73b9fc49d98c5f47858aacb7aab872e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  rotateSpeed: 10
+  rb: {fileID: 0}
+  rotationMultiplier: 70
 --- !u!114 &4441026394187529580
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -131,7 +169,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1079310983945552014}
   - component: {fileID: 5606808640045901291}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Circle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -200,7 +238,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 0.83396226, g: 0.1054254, b: 0.1054254, a: 1}
@@ -223,7 +261,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8523727019376465423}
   - component: {fileID: 8509636891034505344}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -292,7 +330,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 0.18490559, g: 0.18490559, b: 0.18490559, a: 1}

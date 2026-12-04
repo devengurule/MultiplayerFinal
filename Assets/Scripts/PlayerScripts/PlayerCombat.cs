@@ -4,12 +4,16 @@ using UnityEngine.InputSystem;
 
 public class PlayerCombat : NetworkBehaviour
 {
+    [SerializeField] private Vector2 throwForceRange;
+
     private Controls controls;
-    private bool canCombat;
+    private bool canCombat = true;
+    private Rigidbody2D rb;
 
     void Awake()
     {
         controls = new Controls();
+        rb = GetComponent<Rigidbody2D>();
     }
 
     void OnEnable()
@@ -58,11 +62,7 @@ public class PlayerCombat : NetworkBehaviour
         Vector2 direction = offset.normalized;
         float distance = offset.magnitude;
 
-        // Define the limits of the vector and apply them.
-        float minStrength = 2.0f;
-        float maxStrength = 10.0f;
-
-        float finalStrength = Mathf.Clamp(distance, minStrength, maxStrength);
+        float finalStrength = Mathf.Clamp(distance, throwForceRange.x, throwForceRange.y);
 
         Vector2 finalVelocity = direction * finalStrength;
 
@@ -144,7 +144,7 @@ public class PlayerCombat : NetworkBehaviour
         Bomb bombComponent = bombInstance.GetComponent<Bomb>();
         if (bombComponent != null)
         {
-            bombComponent.InitializeAndThrow(throwVelocity);
+            bombComponent.InitializeAndThrow(throwVelocity + rb.linearVelocity);
         }
         // Only spawn a bomb network object if the bomb has a network object component.
         NetworkObject bombNetworkObject = bombInstance.GetComponent<NetworkObject>();
