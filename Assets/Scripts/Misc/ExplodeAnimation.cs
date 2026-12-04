@@ -1,0 +1,30 @@
+using UnityEngine;
+
+public class ExplodeAnimation : MonoBehaviour
+{
+    public Vector2 peakRadius = Vector2.one;
+    [SerializeField] private float expandDuration = 0.25f;
+    [SerializeField] private float totalLifetime = 1.5f;
+
+    private float elapsed;
+
+    private void OnEnable()
+    {
+        elapsed = 0f;
+        transform.localScale = new Vector3(0.01f, 0.01f, 1f);
+    }
+
+    private void Update()
+    {
+        elapsed += Time.deltaTime;
+
+        float t = expandDuration > 0f ? Mathf.Clamp01(elapsed / expandDuration) : 1f;
+        Vector2 current2D = Vector2.Lerp(Vector2.zero, peakRadius * 2, t);
+        transform.localScale = new Vector3(current2D.x, current2D.y, 1f);
+
+        if (elapsed >= totalLifetime)
+        {
+            Destroy(gameObject);
+        }
+    }
+}
