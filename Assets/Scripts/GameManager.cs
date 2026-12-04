@@ -9,9 +9,11 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private GameObject playerPrefab;
     [SerializeField] private TMP_InputField roomCodeInput;
+    [SerializeField] private TMP_InputField usernameInput;
     private string roomCode => roomCodeInput.text;
+    private string playerUsername => usernameInput.text;
     private ConnectionManager session;
-    private LobbyManager lobbyManager;
+    public LobbyManager lobbyManager { get; private set; }
 
     private void Awake()
     {
@@ -135,6 +137,8 @@ public class GameManager : MonoBehaviour
     {
         if (!NetworkManager.Singleton.IsServer) return;
 
+        Debug.Log("GameManager: " + Time.time);
+
         GameObject player = Instantiate(playerPrefab, Vector3.zero, Quaternion.identity);
 
         player.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
@@ -147,19 +151,16 @@ public class GameManager : MonoBehaviour
         Debug.Log($"Client {clientId} disconnected.");
     }
 
+    public string GetInputUsername()
+    {
+        return playerUsername;
+    }
+
     public void OnLobbySpawned(LobbyManager lm)
     {
         if (lobbyManager == null)
         {
             lobbyManager = lm;
-        }
-    }
-
-    private void SetCameraTarget(GameObject target)
-    {
-        if (Camera.main.gameObject.GetComponent<FollowTarget>() != null)
-        {
-            Camera.main.gameObject.GetComponent<FollowTarget>().SetTarget(target);
         }
     }
 

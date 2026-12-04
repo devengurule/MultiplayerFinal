@@ -1,6 +1,5 @@
 using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerCursorController : NetworkBehaviour
 {
@@ -9,12 +8,11 @@ public class PlayerCursorController : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        base.OnNetworkSpawn();
-
         if (!IsOwner || crosshairPrefab == null) { return; }
 
         GameObject crosshair = Instantiate(crosshairPrefab);
-        Debug.Log("Crosshair Spawned");
+
+        Cursor.visible = false;
     }
 
     public override void OnNetworkDespawn()

@@ -5267,6 +5267,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   playerPrefab: {fileID: 897935853393925392, guid: 8a4283549db28a7438fbef9408811637, type: 3}
   roomCodeInput: {fileID: 1930343975}
+  usernameInput: {fileID: 581811833}
 --- !u!4 &1636222314871574467
 Transform:
   m_ObjectHideFlags: 0
