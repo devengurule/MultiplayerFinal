@@ -10,6 +10,7 @@ public class ConnectionManager : MonoBehaviour
     public static ConnectionManager instance {  get; private set; }
     public event Action OnSessionJoined;
     public event Action OnSessionLeft;
+    public static event Action<string> OnSessionCodeGenerated;
 
     // Tracks initalizing unity services task
     // We do not want to perform this task multiple times
@@ -62,7 +63,7 @@ public class ConnectionManager : MonoBehaviour
             CurrentSession.Deleted += OnSessionDeleted;
             CurrentSession.RemovedFromSession += OnSessionDeleted;
 
-            Debug.Log(CurrentSession.Code);
+            OnSessionCodeGenerated?.Invoke(CurrentSession.Code.ToString());
 
             // Notify when the session is joined
             OnSessionJoined?.Invoke();

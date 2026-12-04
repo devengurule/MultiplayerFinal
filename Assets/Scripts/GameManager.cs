@@ -138,8 +138,6 @@ public class GameManager : MonoBehaviour
         GameObject player = Instantiate(playerPrefab, Vector3.zero, Quaternion.identity);
 
         player.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
-
-        SetCameraTarget(player);
     }
 
     private void DespawnPlayer(ulong clientId)
