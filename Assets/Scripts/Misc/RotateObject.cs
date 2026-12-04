@@ -1,24 +1,25 @@
 using UnityEngine;
+
 public class RotateObject : MonoBehaviour
 {
-    [SerializeField] private Rigidbody2D rb;
-    [SerializeField] private float rotationMultiplier = 70f; 
+    [SerializeField] private float rotationMultiplier = 70f;
 
-    private void Awake()
+    private Vector3 previousPosition;
+
+    private void OnEnable()
     {
-        if (rb == null)
-        {
-            rb = GetComponent<Rigidbody2D>();
-        }
+        previousPosition = transform.position;
     }
 
-    // This is just for fun; if this needs to be a more general script, feel free to revert it.
-    private void FixedUpdate()
+    private void LateUpdate()
     {
-        if (rb == null) return;
-        float currentSpeed = rb.linearVelocity.magnitude;
-        float rotationAmount = currentSpeed * rotationMultiplier * Time.fixedDeltaTime;
-        transform.Rotate(0, 0, rotationAmount);
+        float distance = Vector3.Distance(
+            transform.position,
+            previousPosition
+        );
+
+        transform.Rotate(0, 0, distance * rotationMultiplier);
+
+        previousPosition = transform.position;
     }
 }
-

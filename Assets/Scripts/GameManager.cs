@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance { get; private set; }
     public event Action JoinedRoom;
+    public event Action GameEnd;
     [SerializeField] private GameObject playerPrefab;
     private string roomCode;
     private string playerUsername;
@@ -38,6 +39,8 @@ public class GameManager : MonoBehaviour
 
         NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
         NetworkManager.Singleton.OnClientDisconnectCallback += OnClientDisconnected;
+
+        HPController.OnDead += PlayerDeath;
     }
 
     private void OnDestroy()
@@ -60,6 +63,8 @@ public class GameManager : MonoBehaviour
         {
             LobbyManager.Spawned -= OnLobbySpawned;
         }
+
+        HPController.OnDead -= PlayerDeath;
     }
 
     public async void Host()
@@ -142,6 +147,16 @@ public class GameManager : MonoBehaviour
         Debug.Log($"Client {clientId} disconnected.");
     }
 
+    private void PlayerDeath()
+    {
+        GameObject[] alivePlayers = GameObject.FindGameObjectsWithTag("Player");
+
+        if (alivePlayers.Length == 1)
+        {
+            GameEnd?.Invoke();
+        }
+    }
+
     public string GetInputUsername()
     {
         return playerUsername;
@@ -172,5 +187,10 @@ public class GameManager : MonoBehaviour
     public void Quit()
     {
         Application.Quit();
+    }
+
+    public void WinGame()
+    {
+        GameEnd?.Invoke();
     }
 }

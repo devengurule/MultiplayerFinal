@@ -31,8 +31,12 @@ public class LobbyUI : NetworkBehaviour
 
     private void OnDisable()
     {
-        ConnectionManager.OnSessionCodeGenerated -= UpdateRoomCode;
-        GameManager.instance.JoinedRoom -= EnteredLobby;
+        if (GameManager.instance != null)
+        {
+            ConnectionManager.OnSessionCodeGenerated -= UpdateRoomCode;
+            GameManager.instance.JoinedRoom -= EnteredLobby;
+        }
+
         LobbyManager.ReadyChanged -= UpdatedIsReady;
         LobbyManager.AllReadyChanged -= UpdateStartGame;
     }
@@ -45,7 +49,7 @@ public class LobbyUI : NetworkBehaviour
         {
             StartGame.SetActive(true);
             RoomCode.SetActive(true);
-            StartGameGrey.SetActive(false);
+            StartGameGrey.SetActive(true);
             ReadyUnready.SetActive(false);
         }
         else

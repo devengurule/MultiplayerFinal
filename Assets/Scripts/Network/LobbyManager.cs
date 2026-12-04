@@ -166,15 +166,69 @@ public class LobbyManager : NetworkBehaviour
     [Rpc(SendTo.Server)]
     private void CheckAllReadyRpc(RpcParams rpcParams = default)
     {
-        foreach (PlayerData player in Players)
+        if (Players.Count > 1)
         {
-            if (!player.isReady && player.ClientId != OwnerClientId)
+            foreach (PlayerData player in Players)
             {
-                AllReadyChanged?.Invoke(false);
-                return;
+                if (!player.isReady && player.ClientId != OwnerClientId)
+                {
+                    AllReadyChanged?.Invoke(false);
+                    return;
+                }
+            }
+
+            AllReadyChanged?.Invoke(true);
+        }
+        else
+        {
+            AllReadyChanged?.Invoke(false);
+        }
+    }
+
+    [Rpc(SendTo.Server)]
+    public void PlayerDiedRpc(RpcParams rpcParams = default)
+    {
+        ulong id = rpcParams.Receive.SenderClientId;
+
+        if (NetworkManager.Singleton.ConnectedClients.TryGetValue(id, out var client))
+        {
+            NetworkObject player = client.PlayerObject;
+
+            if (player != null && player.IsSpawned)
+            {
+                player.Despawn(true);
             }
         }
 
-        AllReadyChanged?.Invoke(true);
+        CheckForWinner();
+    }
+    private void CheckForWinner()
+    {
+        if (!IsServer) return;
+
+        int aliveCount = 0;
+        ulong winnerId = ulong.MaxValue;
+
+        foreach (var client in NetworkManager.Singleton.ConnectedClientsList)
+        {
+            if (client.PlayerObject != null && client.PlayerObject.IsSpawned)
+            {
+                aliveCount++;
+                winnerId = client.ClientId;
+            }
+        }
+
+        if (aliveCount == 1)
+        {
+            GameWonRpc(winnerId);
+        }
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void GameWonRpc(ulong winnerId)
+    {
+        if (NetworkManager.Singleton.LocalClientId != winnerId) return;
+
+        GameManager.instance.WinGame();
     }
 }
