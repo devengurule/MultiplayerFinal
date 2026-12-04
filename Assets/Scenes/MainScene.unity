@@ -1575,7 +1575,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1157727163542235751}
         m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
         m_MethodName: Join
         m_Mode: 1
@@ -1835,7 +1835,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: (TITLE OF SOME SH***Y BATLE ROYAL GAME)
+  m_text: (TITLE OF SOME S**** BATLE ROYAL GAME)
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c37c587d85c4e8f418a22c96def3c4ab, type: 2}
   m_sharedMaterial: {fileID: -5892507980741752481, guid: c37c587d85c4e8f418a22c96def3c4ab, type: 2}
@@ -2211,7 +2211,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 575983263}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1157727163542235751}
+        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_MethodName: Host
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &575983263
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5254,7 +5266,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   playerPrefab: {fileID: 897935853393925392, guid: 8a4283549db28a7438fbef9408811637, type: 3}
-  roomCodeInput: {fileID: 0}
+  roomCodeInput: {fileID: 1930343975}
 --- !u!4 &1636222314871574467
 Transform:
   m_ObjectHideFlags: 0

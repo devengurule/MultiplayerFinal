@@ -1,6 +1,7 @@
 using TMPro;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -70,6 +71,8 @@ public class GameManager : MonoBehaviour
         Debug.Log("Making Game...");
         try
         {
+            SceneManager.LoadScene("LobbyScene", LoadSceneMode.Single);
+
             await session.HostSession();
         }
         catch
