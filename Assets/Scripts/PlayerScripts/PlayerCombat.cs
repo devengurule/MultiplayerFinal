@@ -7,6 +7,7 @@ public class PlayerCombat : NetworkBehaviour
     [SerializeField] private Vector2 throwForceRange;
 
     private Controls controls;
+    private BombReadyLogic brl;
     private bool canCombat = true;
     private Rigidbody2D rb;
 
@@ -14,6 +15,7 @@ public class PlayerCombat : NetworkBehaviour
     {
         controls = new Controls();
         rb = GetComponent<Rigidbody2D>();
+        brl = GetComponent<BombReadyLogic>();
     }
 
     public override void OnNetworkSpawn()
@@ -72,17 +74,19 @@ public class PlayerCombat : NetworkBehaviour
 
     private void OnPlaceBombPerformed(InputAction.CallbackContext context)
     {
-        if (!IsOwner || !canCombat) return;
+        if (!IsOwner || !canCombat || !brl.IsReady()) return;
 
+        brl.BombUsed();
         PlaceBombServerRpc();
     }
 
     private void OnThrowBombPerformed(InputAction.CallbackContext context)
     {
-        if (!IsOwner || !canCombat) return;
+        if (!IsOwner || !canCombat || !brl.IsReady()) return;
 
         var (throwVelocity, _) = GetStrengthAndVelocity();
 
+        brl.BombUsed();
         ThrowBombServerRpc(rb.position, throwVelocity + rb.linearVelocity);
     }
 
