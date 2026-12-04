@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class PlayerCombat : NetworkBehaviour
 {
     private Controls controls;
+    private bool canCombat;
 
     void Awake()
     {
@@ -17,6 +18,8 @@ public class PlayerCombat : NetworkBehaviour
 
         controls.PlayerMap.PlaceBomb.performed += OnPlaceBombPerformed;
         controls.PlayerMap.ThrowBomb.performed += OnThrowBombPerformed;
+
+        MouseHoverCheck.IsHovering += ToggleCombat;
     }
 
     private void OnDisable()
@@ -25,6 +28,13 @@ public class PlayerCombat : NetworkBehaviour
         controls.PlayerMap.ThrowBomb.performed -= OnThrowBombPerformed;
 
         controls.PlayerMap.Disable();
+
+        MouseHoverCheck.IsHovering -= ToggleCombat;
+    }
+
+    private void ToggleCombat(bool isHovering)
+    {
+        canCombat = !isHovering;
     }
 
     private (Vector2 velocity, float strength) GetStrengthAndVelocity()
@@ -62,18 +72,14 @@ public class PlayerCombat : NetworkBehaviour
 
     private void OnPlaceBombPerformed(InputAction.CallbackContext context)
     {
-        // Debug.Log("Bomb Placed!");
-
-        if (!IsOwner) return;
+        if (!IsOwner || !canCombat) return;
 
         PlaceBombServerRpc();
     }
 
     private void OnThrowBombPerformed(InputAction.CallbackContext context)
     {
-        // Debug.Log("Bomb Thrown!");
-
-        if (!IsOwner) return;
+        if (!IsOwner || !canCombat) return;
 
         ThrowBombServerRpc();
     }

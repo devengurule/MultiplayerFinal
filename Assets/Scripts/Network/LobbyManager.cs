@@ -9,6 +9,9 @@ public class LobbyManager : NetworkBehaviour
     public NetworkList<PlayerData> Players;
     public static event Action<LobbyManager> Spawned;
     public static event Action PlayersListChanged;
+    public static event Action<bool> ReadyChanged;
+    public static event Action<bool> AllReadyChanged;
+    private bool isReady;
 
     private void Awake()
     {
@@ -34,6 +37,11 @@ public class LobbyManager : NetworkBehaviour
             {
                 PlayerConnected(id);
             }
+
+            // Set ready up for host to true
+            SetReadyUpRpc(true);
+
+            CheckAllReadyRpc();
         }
 
         if (IsClient)
@@ -60,16 +68,19 @@ public class LobbyManager : NetworkBehaviour
         {
             if (player.ClientId == id) return;
         }
-        Debug.Log("Lobby: " + Time.time);
+
         // Add player to players list
         PlayerData newPlayer = new PlayerData
         {
             ClientId = id,
             Username = new FixedString64Bytes($"Player [{id}]"),
-            PlayerColor = Random.ColorHSV(0f, 1f, 1f, 1f, 0.5f, 1f)
+            PlayerColor = Random.ColorHSV(0f, 1f, 1f, 1f, 0.5f, 1f),
+            isReady = false
         };
 
         Players.Add(newPlayer);
+
+        CheckAllReadyRpc();
     }
 
     private void PlayerDisconnected(ulong id)
@@ -94,8 +105,17 @@ public class LobbyManager : NetworkBehaviour
         {
             ClientId = ulong.MaxValue,
             Username = new FixedString64Bytes(""),
-            PlayerColor = Color.white
+            PlayerColor = Color.white,
+            isReady = false
         };
+    }
+
+    public void ToggleIsReady()
+    {
+        isReady = !isReady;
+        ReadyChanged?.Invoke(isReady);
+
+        SetReadyUpRpc(isReady);
     }
 
     [Rpc(SendTo.Server)]
@@ -118,5 +138,43 @@ public class LobbyManager : NetworkBehaviour
                 return;
             }
         }
+    }
+
+    [Rpc(SendTo.Server)]
+    private void SetReadyUpRpc(bool ready, RpcParams rpcParams = default)
+    {
+        ulong id = rpcParams.Receive.SenderClientId;
+
+        PlayerConnected(id);
+
+        for (int i = 0; i < Players.Count; i++)
+        {
+            if (Players[i].ClientId == id)
+            {
+                PlayerData data = Players[i];
+
+                data.isReady = ready;
+
+                Players[i] = data;
+
+                break;
+            }
+        }
+        CheckAllReadyRpc();
+    }
+
+    [Rpc(SendTo.Server)]
+    private void CheckAllReadyRpc(RpcParams rpcParams = default)
+    {
+        foreach (PlayerData player in Players)
+        {
+            if (!player.isReady && player.ClientId != OwnerClientId)
+            {
+                AllReadyChanged?.Invoke(false);
+                return;
+            }
+        }
+
+        AllReadyChanged?.Invoke(true);
     }
 }

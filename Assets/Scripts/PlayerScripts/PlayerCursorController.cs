@@ -10,19 +10,28 @@ public class PlayerCursorController : NetworkBehaviour
     {
         if (!IsOwner || crosshairPrefab == null) { return; }
 
-        GameObject crosshair = Instantiate(crosshairPrefab);
+        MouseHoverCheck.IsHovering += UIHovering;
+
+        crosshair = Instantiate(crosshairPrefab);
 
         Cursor.visible = false;
     }
 
     public override void OnNetworkDespawn()
     {
-        base.OnNetworkDespawn();
+        MouseHoverCheck.IsHovering -= UIHovering;
 
         if (crosshair != null) 
         {
             Destroy(crosshair);
             crosshair = null;
         }
+    }
+
+    private void UIHovering(bool isHovering)
+    {
+        Cursor.visible = isHovering;
+
+        crosshair.GetComponent<SpriteRenderer>().enabled = !isHovering;
     }
 }

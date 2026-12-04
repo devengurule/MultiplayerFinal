@@ -5,6 +5,8 @@ using UnityEngine;
 public class PlayerManager : NetworkBehaviour
 {
     [SerializeField] private TMP_Text username;
+    [SerializeField] private Color readyColor;
+    [SerializeField] private Color unreadyColor;
 
     public override void OnNetworkSpawn()
     {
@@ -36,15 +38,21 @@ public class PlayerManager : NetworkBehaviour
 
         SetUsername(data.Username.ToString());
         SetColor(data.PlayerColor);
+        SetReady(data.isReady);
     }
 
-    public void SetUsername(string newUsername)
+    private void SetUsername(string newUsername)
     {
         username.text = newUsername;
     }
 
-    public void SetColor(Color newColor)
+    private void SetColor(Color newColor)
     {
         GetComponent<SpriteRenderer>().color = newColor;
+    }
+
+    private void SetReady(bool ready)
+    {
+        username.color = ready ? readyColor : unreadyColor;
     }
 }

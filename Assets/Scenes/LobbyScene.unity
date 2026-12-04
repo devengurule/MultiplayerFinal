@@ -2734,6 +2734,7 @@ GameObject:
   - component: {fileID: 685769070}
   - component: {fileID: 685769069}
   - component: {fileID: 685769068}
+  - component: {fileID: 685769071}
   m_Layer: 5
   m_Name: Leave
   m_TagString: Untagged
@@ -2805,7 +2806,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 685769069}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1157727164077832972, guid: 358f807a5735fe1488537de64ff8bc51, type: 3}
+        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_MethodName: Leave
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &685769069
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2844,6 +2857,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 685769066}
   m_CullTransparentMesh: 1
+--- !u!114 &685769071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 685769066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0a823e7423da3548bc8d4c44b6e8238, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MouseHoverCheck
 --- !u!1001 &697896900
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5100,6 +5125,7 @@ GameObject:
   - component: {fileID: 1287332821}
   - component: {fileID: 1287332820}
   - component: {fileID: 1287332819}
+  - component: {fileID: 1287332822}
   m_Layer: 5
   m_Name: StartGame
   m_TagString: Untagged
@@ -5212,6 +5238,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1287332817}
   m_CullTransparentMesh: 1
+--- !u!114 &1287332822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1287332817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0a823e7423da3548bc8d4c44b6e8238, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1001 &1317360209
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7412,6 +7450,7 @@ GameObject:
   - component: {fileID: 1922561917}
   - component: {fileID: 1922561916}
   - component: {fileID: 1922561915}
+  - component: {fileID: 1922561918}
   m_Layer: 5
   m_Name: Ready/Unready
   m_TagString: Untagged
@@ -7486,7 +7525,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1922561916}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 748476968}
+        m_TargetAssemblyTypeName: LobbyUI, Assembly-CSharp
+        m_MethodName: ToggleReady
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1922561916
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7525,6 +7576,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1922561913}
   m_CullTransparentMesh: 1
+--- !u!114 &1922561918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1922561913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0a823e7423da3548bc8d4c44b6e8238, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MouseHoverCheck
 --- !u!4 &1922866098 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1864353431673600614, guid: 98344a7507d158b4a98df68fb5bd19da, type: 3}

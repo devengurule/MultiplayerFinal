@@ -41,11 +41,6 @@ public class GameManager : MonoBehaviour
         NetworkManager.Singleton.OnClientDisconnectCallback += OnClientDisconnected;
     }
 
-    private void Update()
-    {
-        //Debug.Log(lobbyManager == null);
-    }  
-
     private void OnDestroy()
     {
         if (instance == this) instance = null;
@@ -70,7 +65,6 @@ public class GameManager : MonoBehaviour
 
     public async void Host()
     {
-        Debug.Log("Making Game...");
         try
         {
             SceneManager.LoadScene("LobbyScene", LoadSceneMode.Single);
@@ -85,7 +79,6 @@ public class GameManager : MonoBehaviour
 
     public async void Join()
     {
-        Debug.Log("Joining Game...");
         try
         {
             await session.JoinSession(roomCode);
@@ -136,9 +129,7 @@ public class GameManager : MonoBehaviour
     private void SpawnPlayer(ulong clientId)
     {
         if (!NetworkManager.Singleton.IsServer) return;
-
-        Debug.Log("GameManager: " + Time.time);
-
+        
         GameObject player = Instantiate(playerPrefab, Vector3.zero, Quaternion.identity);
 
         player.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);

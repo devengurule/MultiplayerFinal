@@ -1,6 +1,7 @@
 using TMPro;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class LobbyUI : NetworkBehaviour
 {
@@ -23,11 +24,15 @@ public class LobbyUI : NetworkBehaviour
         ReadyUnready.SetActive(false);
 
         ConnectionManager.OnSessionCodeGenerated += UpdateRoomCode;
+        LobbyManager.ReadyChanged += UpdatedIsReady;
+        LobbyManager.AllReadyChanged += UpdateStartGame;
     }
 
     private void OnDisable()
     {
         ConnectionManager.OnSessionCodeGenerated -= UpdateRoomCode;
+        LobbyManager.ReadyChanged -= UpdatedIsReady;
+        LobbyManager.AllReadyChanged -= UpdateStartGame;
     }
 
     public override void OnNetworkSpawn()
@@ -37,6 +42,8 @@ public class LobbyUI : NetworkBehaviour
             StartGame.SetActive(false);
             RoomCode.SetActive(false);
             ReadyUnready.SetActive(true);
+            ReadyText.SetActive(true);
+            UnreadyText.SetActive(false);
             ReadyUnreadyGreen.SetActive(false);
         }
     }
@@ -49,5 +56,44 @@ public class LobbyUI : NetworkBehaviour
         RoomCode.SetActive(true);
         StartGameGrey.SetActive(false);
         ReadyUnready.SetActive(false);
+    }
+
+    private void UpdatedIsReady(bool ready)
+    {
+        if (ready)
+        {
+            ReadyText.SetActive(false);
+            UnreadyText.SetActive(true);
+            ReadyUnreadyGreen.SetActive(true);
+        }
+        else
+        {
+            ReadyText.SetActive(true);
+            UnreadyText.SetActive(false);
+            ReadyUnreadyGreen.SetActive(false);
+        }
+    }
+
+    private void UpdateStartGame(bool ready)
+    {
+        if (ready)
+        {
+            Debug.Log("All is ready");
+
+            StartGameGrey.SetActive(false);
+            StartGame.GetComponent<Button>().enabled = true;
+        }
+        else
+        {
+            Debug.Log("Not all is ready");
+
+            StartGameGrey.SetActive(true);
+            StartGame.GetComponent<Button>().enabled = false;
+        }
+    }
+
+    public void ToggleReady()
+    {
+        GameManager.instance.lobbyManager.ToggleIsReady();
     }
 }
