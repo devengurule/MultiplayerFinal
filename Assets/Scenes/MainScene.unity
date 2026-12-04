@@ -1835,7 +1835,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: (TITLE OF SOME S**** BATLE ROYAL GAME)
+  m_text: (TITLE OF SOME S**** BATTLE ROYALE GAME)
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c37c587d85c4e8f418a22c96def3c4ab, type: 2}
   m_sharedMaterial: {fileID: -5892507980741752481, guid: c37c587d85c4e8f418a22c96def3c4ab, type: 2}
@@ -3091,7 +3091,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: (TITLE OF SOME S**** BATLE ROYAL GAME)
+  m_text: (TITLE OF SOME S**** BATTLE ROYALE GAME)
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c37c587d85c4e8f418a22c96def3c4ab, type: 2}
   m_sharedMaterial: {fileID: -5892507980741752481, guid: c37c587d85c4e8f418a22c96def3c4ab, type: 2}
