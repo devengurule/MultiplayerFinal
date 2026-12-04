@@ -193,9 +193,4 @@ public class ConnectionManager : MonoBehaviour
             throw;
         }
     }
-
-    //private void OnDestroy()
-    //{
-    //    if (instance == this) instance = null;
-    //}
 }

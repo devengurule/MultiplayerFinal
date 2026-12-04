@@ -98,8 +98,15 @@ public class LobbyUI : NetworkBehaviour
     {
         GameManager.instance.lobbyManager.ToggleIsReady();
     }
+
     public void LeaveGame()
     {
         GameManager.instance.Leave();
+    }
+    
+    public void StartGameOfficial()
+    {
+        LoadingScreen.SetActive(true);
+        GameManager.instance.StartGame();
     }
 }

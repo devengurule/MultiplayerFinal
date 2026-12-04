@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using TMPro;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerManager : NetworkBehaviour
 {
@@ -11,6 +13,7 @@ public class PlayerManager : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         LobbyManager.PlayersListChanged += SetCharacteristics;
+        NetworkManager.Singleton.SceneManager.OnLoadEventCompleted += AllClientsFinishedLoading;
 
         SetCharacteristics();
 
@@ -22,6 +25,14 @@ public class PlayerManager : NetworkBehaviour
     public override void OnNetworkDespawn()
     {
         LobbyManager.PlayersListChanged -= SetCharacteristics;
+        NetworkManager.Singleton.SceneManager.OnLoadEventCompleted -= AllClientsFinishedLoading;
+    }
+
+    private void AllClientsFinishedLoading(string sceneName, LoadSceneMode loadSceneMode, List<ulong> clientsCompleted, List<ulong> clientsTimedOut)
+    {
+        if (!IsOwner) return;
+
+        SetCameraTarget(gameObject);
     }
 
     private void SetCameraTarget(GameObject target)

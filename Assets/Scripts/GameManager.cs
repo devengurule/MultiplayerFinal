@@ -7,12 +7,10 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance { get; private set; }
-    public event Action JoinedRoom; 
+    public event Action JoinedRoom;
     [SerializeField] private GameObject playerPrefab;
-    [SerializeField] private TMP_InputField roomCodeInput;
-    [SerializeField] private TMP_InputField usernameInput;
-    private string roomCode => roomCodeInput.text;
-    private string playerUsername => usernameInput.text;
+    private string roomCode;
+    private string playerUsername;
     private ConnectionManager session;
     public LobbyManager lobbyManager { get; private set; }
 
@@ -110,6 +108,7 @@ public class GameManager : MonoBehaviour
 
     private void SessionLeft()
     {
+        Cursor.visible = true;
         SceneManager.LoadScene("MainScene");
     }
 
@@ -154,6 +153,20 @@ public class GameManager : MonoBehaviour
         {
             lobbyManager = lm;
         }
+    }
+
+    public void UpdateCodeValue(string val)
+    {
+        roomCode = val;
+    }
+    public void UpdateUsernameValue(string val)
+    {
+        playerUsername = val;
+    }
+
+    public void StartGame()
+    {
+        NetworkManager.Singleton.SceneManager.LoadScene("GameField", LoadSceneMode.Single);
     }
 
     public void Quit()

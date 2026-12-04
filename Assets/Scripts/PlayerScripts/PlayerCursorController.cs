@@ -1,5 +1,7 @@
+using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerCursorController : NetworkBehaviour
 {
@@ -11,6 +13,8 @@ public class PlayerCursorController : NetworkBehaviour
         if (!IsOwner || crosshairPrefab == null) { return; }
 
         MouseHoverCheck.IsHovering += UIHovering;
+        NetworkManager.Singleton.SceneManager.OnLoadEventCompleted += AllClientsFinishedLoading;
+
 
         crosshair = Instantiate(crosshairPrefab);
 
@@ -20,6 +24,8 @@ public class PlayerCursorController : NetworkBehaviour
     public override void OnNetworkDespawn()
     {
         MouseHoverCheck.IsHovering -= UIHovering;
+        NetworkManager.Singleton.SceneManager.OnLoadEventCompleted -= AllClientsFinishedLoading;
+
 
         if (crosshair != null) 
         {
@@ -28,8 +34,24 @@ public class PlayerCursorController : NetworkBehaviour
         }
     }
 
+    private void AllClientsFinishedLoading(string sceneName, LoadSceneMode loadSceneMode, List<ulong> clientsCompleted, List<ulong> clientsTimedOut)
+    {
+        RespawnCrosshair();
+    }
+
+    private void RespawnCrosshair()
+    {
+        if (crosshair != null) Destroy(crosshair);
+
+        crosshair = Instantiate(crosshairPrefab);
+
+        Cursor.visible = false;
+    }
+
     private void UIHovering(bool isHovering)
     {
+        if (crosshair == null) return;
+
         Cursor.visible = isHovering;
 
         crosshair.GetComponent<SpriteRenderer>().enabled = !isHovering;
