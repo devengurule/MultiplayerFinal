@@ -3,8 +3,8 @@ using UnityEngine;
 public class ExplodeAnimation : MonoBehaviour
 {
     public Vector2 peakRadius = Vector2.one;
-    [SerializeField] private float expandDuration = 0.25f;
-    [SerializeField] private float totalLifetime = 1.5f;
+    [SerializeField] private float expandDuration = 0.19f;
+    [SerializeField] private float totalLifetime = 1f;
 
     private float elapsed;
 
@@ -18,7 +18,12 @@ public class ExplodeAnimation : MonoBehaviour
     {
         elapsed += Time.deltaTime;
 
-        float t = expandDuration > 0f ? Mathf.Clamp01(elapsed / expandDuration) : 1f;
+        // 'p' represents the progress of the animation; t represents the rise and fall of the animation.
+        // at the beginning, p's value makes t gets bigger, which makes the scaling bigger as well, and as p continues, t flips to being smaller,
+        // causing the scaling to shrink, instead.
+        float p = expandDuration > 0f ? Mathf.Clamp01(elapsed / expandDuration) : 1f;
+        float t = 1f - Mathf.Abs(p * 2f - 1f);
+
         Vector2 current2D = Vector2.Lerp(Vector2.zero, peakRadius * 2, t);
         transform.localScale = new Vector3(current2D.x, current2D.y, 1f);
 

@@ -106,3 +106,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FollowCursor
   pointAction: {fileID: 0}
+  playerTransform: {fileID: 9219614352838184196, guid: 8a4283549db28a7438fbef9408811637, type: 3}
