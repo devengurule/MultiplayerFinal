@@ -10,6 +10,7 @@ public class PlayerCombat : NetworkBehaviour
     private BombReadyLogic brl;
     private bool canCombat = true;
     private Rigidbody2D rb;
+    private float maxReach = 5f;
 
     void Awake()
     {
@@ -57,12 +58,17 @@ public class PlayerCombat : NetworkBehaviour
             Camera.main.nearClipPlane
         ));
 
+        // Lock the offset of the mouse to be in a radial shape around the player.
         Vector2 mouseWorldPos = new Vector2(mouseWorldPosition3D.x, mouseWorldPosition3D.y);
         Vector2 offset = (mouseWorldPos - (Vector2)transform.position);
+        Vector2 clampedOffset = new Vector2(
+        Mathf.Clamp(offset.x, -maxReach, maxReach),
+        Mathf.Clamp(offset.y, -maxReach, maxReach)
+    );
 
         // Calculate the direction through normalization, and calculate the strength by taking the magnitude.
-        Vector2 direction = offset.normalized;
-        float distance = offset.magnitude;
+        Vector2 direction = clampedOffset.normalized;
+        float distance = clampedOffset.magnitude;
 
         float finalStrength = Mathf.Clamp(distance, throwForceRange.x, throwForceRange.y);
 
@@ -76,7 +82,7 @@ public class PlayerCombat : NetworkBehaviour
     {
         if (!IsOwner || !canCombat || !brl.IsReady()) return;
 
-        brl.BombUsed();
+        brl.BombUsed(); 
         PlaceBombServerRpc();
     }
 
