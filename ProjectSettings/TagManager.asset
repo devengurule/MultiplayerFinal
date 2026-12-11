@@ -45,6 +45,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Destructible
+    uniqueID: 2667672091
+    locked: 0
   - name: Cursor
     uniqueID: 2895848973
     locked: 0
