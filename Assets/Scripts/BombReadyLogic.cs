@@ -1,5 +1,6 @@
 using UnityEngine;
 using Unity.Netcode;
+using System;
 
 public class BombReadyLogic : NetworkBehaviour
 {
@@ -16,14 +17,18 @@ public class BombReadyLogic : NetworkBehaviour
         private set
         {
             bombCount = value;
+            countUpdated?.Invoke(bombCount);
         }
     }
+
+    public Action<int> countUpdated;
 
     [SerializeField] private int maxBombs = 6;
 
     private void Start()
     {
         _rechargeTimer = rechargeTime;
+        BombCount = BombCount;
     }
 
     public bool IsReady()
