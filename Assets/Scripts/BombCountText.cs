@@ -17,7 +17,6 @@ public class BombCountText : NetworkBehaviour
         }
         else
         {
-            Debug.LogAssertion("THERE IS AN OWNER!");
             _countText.enabled = true;
         }
 

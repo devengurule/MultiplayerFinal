@@ -51,6 +51,10 @@ public class Bomb : NetworkBehaviour
                 movement.ApplyKnockbackRpc(knockBackDirection, knockbackForce);
                 hp.TakeDamageRpc(damage);
             }
+            else if (col.TryGetComponent<DestructibleObject>(out var destruct))
+            {
+                destruct.TakeDamageRpc(damage);
+            }
         }
         ExplosionAnimClientRpc(transform.position, new Vector3 (aoeRadius, aoeRadius, 1f));
         NetworkObject.Despawn(true);
