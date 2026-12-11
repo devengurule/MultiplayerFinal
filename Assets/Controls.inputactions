@@ -37,7 +37,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "ActivateBombs",
+                    "name": "SwitchBombs",
                     "type": "Button",
                     "id": "7bb26232-199d-4750-b026-45e27024e986",
                     "expectedControlType": "",
@@ -132,7 +132,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";PlayerScheme",
-                    "action": "ActivateBombs",
+                    "action": "SwitchBombs",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

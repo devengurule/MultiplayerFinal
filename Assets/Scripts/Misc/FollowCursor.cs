@@ -6,7 +6,7 @@ public class FollowCursor : MonoBehaviour
     [SerializeField] private InputActionReference pointAction;
     [SerializeField] private Transform playerTransform;
     private Camera mainCam;
-    private float maxReach = 5f; // THIS IS HARD-CODED. In a more polished project, this value would be taken from PlayerCombat.cs.
+    //private float maxReach = 5f; // THIS IS HARD-CODED. In a more polished project, this value would be taken from PlayerCombat.cs.
 
     private void Awake()
     {
