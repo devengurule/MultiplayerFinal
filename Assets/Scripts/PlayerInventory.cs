@@ -1,10 +1,10 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerInventory
 {
     const int MAX_BOMBS = 3;
-    System.Collections.Generic.List<ushort> bombs = new(MAX_BOMBS);
-
+    private List<ushort> bombs = new(MAX_BOMBS);
     public ulong playerID { get; private set; }
 
     public PlayerInventory(ulong playerID)

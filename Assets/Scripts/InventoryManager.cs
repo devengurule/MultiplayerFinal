@@ -1,26 +1,23 @@
-
+using System.Collections.Generic;
 using System;
 using Unity.Netcode;
 
-
 public class InventoryManager : NetworkBehaviour
 {
-    private System.Collections.Generic.Dictionary<ulong, PlayerInventory> _inventories = new();
+    private Dictionary<ulong, PlayerInventory> _inventories = new();
 
     // Invoked when the Server has sent an updated version of the client's inventory
     public Action<ushort[]> ReceivedUpdatedInventory;
 
-    private void Awake()
+    public override void OnNetworkSpawn()
     {
         NetworkManager.OnClientConnectedCallback += AddPlayer;
         NetworkManager.OnClientDisconnectCallback += RemovePlayer;
         PickupRequestHandler.PickupRequestApproved += OnPickupRequestApproved;
     }
 
-    public override void OnDestroy()
+    public override void OnNetworkDespawn()
     {
-        base.OnDestroy();
-
         NetworkManager.OnClientConnectedCallback -= AddPlayer;
         NetworkManager.OnClientDisconnectCallback -= RemovePlayer;
         PickupRequestHandler.PickupRequestApproved -= OnPickupRequestApproved;

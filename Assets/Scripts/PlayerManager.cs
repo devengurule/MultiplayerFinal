@@ -6,17 +6,15 @@ public class PlayerManager : NetworkBehaviour
 {
     [SerializeField] private System.Collections.Generic.Dictionary<ulong, PlayerInfo> players = new();
 
-    private void Awake()
+    public override void OnNetworkSpawn()
     {
         PlayerInfo.PlayerObjectSpawned += OnPlayerSpawned;
         PlayerInfo.PlayerObjectDestroyed += OnPlayerDestroyed;
         NetworkManager.Singleton.OnClientDisconnectCallback += OnPlayerDisconnect;
     }
 
-    public override void OnDestroy()
+    public override void OnNetworkDespawn()
     {
-        base.OnDestroy();
-
         PlayerInfo.PlayerObjectSpawned -= OnPlayerSpawned;
         PlayerInfo.PlayerObjectDestroyed -= OnPlayerDestroyed;
         NetworkManager.Singleton.OnClientDisconnectCallback -= OnPlayerDisconnect;
