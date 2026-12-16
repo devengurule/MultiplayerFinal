@@ -27,6 +27,7 @@ public class InventoryManager : NetworkBehaviour
         PlayerCombat.RequestToPlaceBomb += CheckCanPlaceBomb;
         PlayerCombat.RequestToThrowBomb += CheckCanThrowBomb;
         PlayerCombat.UsedBomb += BombUsed;
+        CollectibleCollision.AddNewBomb += AddNewBomb;
 
         SetSlotIndex();
 
@@ -45,6 +46,7 @@ public class InventoryManager : NetworkBehaviour
         PlayerCombat.RequestToPlaceBomb -= CheckCanPlaceBomb;
         PlayerCombat.RequestToThrowBomb -= CheckCanThrowBomb;
         PlayerCombat.UsedBomb -= BombUsed;
+        CollectibleCollision.AddNewBomb -= AddNewBomb;
     }
 
     private void CheckCanPlaceBomb()
@@ -81,6 +83,19 @@ public class InventoryManager : NetworkBehaviour
         InventorySlot selectedSlot = inventorySlots[index];
 
         selectedSlot.UseBomb();
+    }
+
+    private void AddNewBomb(GameObject collectible, BombSO bomb)
+    {
+        foreach (InventorySlot slot in inventorySlots)
+        {
+            if (slot.currentBomb == null)
+            {
+                slot.AddBomb(bomb);
+
+                collectible.GetComponent<BombCollectible>().DestroySelf();
+            }
+        }
     }
 
     private void SwitchSelectedSlot(InputAction.CallbackContext context)

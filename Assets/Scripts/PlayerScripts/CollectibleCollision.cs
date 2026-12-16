@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class CollectibleCollision : NetworkBehaviour
 {
-    public static event Action<BombSO> AddNewBomb;
+    public static event Action<GameObject, BombSO> AddNewBomb;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -14,9 +14,7 @@ public class CollectibleCollision : NetworkBehaviour
         {
             BombSO bomb = collision.gameObject.GetComponent<BombCollectible>().GetBomb();
 
-            AddNewBomb?.Invoke(bomb);
-
-            collision.gameObject.GetComponent<BombCollectible>().DestroySelf();
+            AddNewBomb?.Invoke(collision.gameObject, bomb);
         }
     }
 }

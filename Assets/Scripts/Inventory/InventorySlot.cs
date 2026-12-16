@@ -57,7 +57,11 @@ public class InventorySlot : MonoBehaviour
 
     public void AddBomb(BombSO newBomb)
     {
-        SetItemSprite(newBomb.icon, true);
+        currentBomb = newBomb;
+
+        SetItemSprite(currentBomb.icon, true);
+        refillImage.fillAmount = 0;
+        SetAmount(currentBomb.baseAmount, true);
     }
 
     private void RemoveBomb()

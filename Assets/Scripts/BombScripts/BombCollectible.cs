@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class BombCollectible : MonoBehaviour
@@ -7,6 +8,8 @@ public class BombCollectible : MonoBehaviour
 
     public BombSO GetBomb()
     {
+        if (bombList.Count <= 0) return null;
+
         int totalWeight = 0;
 
         foreach (int itemWeight in bombList.Values)
