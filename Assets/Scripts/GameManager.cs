@@ -67,6 +67,7 @@ public class GameManager : MonoBehaviour
         HPController.OnDead -= PlayerDeath;
     }
 
+    #region Network Things
     public async void Host()
     {
         try
@@ -146,6 +147,7 @@ public class GameManager : MonoBehaviour
 
         Debug.Log($"Client {clientId} disconnected.");
     }
+    #endregion
 
     private void PlayerDeath()
     {
@@ -174,6 +176,7 @@ public class GameManager : MonoBehaviour
     {
         roomCode = val;
     }
+
     public void UpdateUsernameValue(string val)
     {
         playerUsername = val;

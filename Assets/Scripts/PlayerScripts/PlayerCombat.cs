@@ -1,3 +1,4 @@
+using System;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -5,12 +6,15 @@ using UnityEngine.InputSystem;
 public class PlayerCombat : NetworkBehaviour
 {
     [SerializeField] private Vector2 throwForceRange;
-
+    public static event Action RequestToPlaceBomb;
+    public static event Action RequestToThrowBomb;
+    public static event Action UsedBomb;
     private Controls controls;
     private BombReadyLogic brl;
     private bool canCombat = true;
     private Rigidbody2D rb;
     private float maxReach = 5f;
+    private BombSO selectedBombData;
 
     void Awake()
     {
@@ -23,18 +27,24 @@ public class PlayerCombat : NetworkBehaviour
     {
         controls.PlayerMap.Enable();
 
-        controls.PlayerMap.PlaceBomb.performed += OnPlaceBombPerformed;
-        controls.PlayerMap.ThrowBomb.performed += OnThrowBombPerformed;
+        controls.PlayerMap.PlaceBomb.performed += RequestPlaceBomb;
+        controls.PlayerMap.ThrowBomb.performed += RequestThrowBomb;
+
+        InventoryManager.PlaceBombDecision += AttemptToPlaceBomb;
+        InventoryManager.ThrowBombDecision += AttemptToThrowBomb;
 
         MouseHoverCheck.IsHovering += ToggleCombat;
     }
 
     public override void OnNetworkDespawn()
     {
-        controls.PlayerMap.PlaceBomb.performed -= OnPlaceBombPerformed;
-        controls.PlayerMap.ThrowBomb.performed -= OnThrowBombPerformed;
+        controls.PlayerMap.PlaceBomb.performed -= RequestPlaceBomb;
+        controls.PlayerMap.ThrowBomb.performed -= RequestThrowBomb;
 
         controls.PlayerMap.Disable();
+
+        InventoryManager.PlaceBombDecision -= AttemptToPlaceBomb;
+        InventoryManager.ThrowBombDecision += AttemptToThrowBomb;
 
         MouseHoverCheck.IsHovering -= ToggleCombat;
     }
@@ -78,24 +88,39 @@ public class PlayerCombat : NetworkBehaviour
         return (finalVelocity, finalStrength);
     }
 
-    private void OnPlaceBombPerformed(InputAction.CallbackContext context)
+    private void RequestPlaceBomb(InputAction.CallbackContext context)
     {
-        if (!IsOwner || !canCombat || !brl.IsReady()) return;
+        if (!IsOwner) return;
 
-        brl.BombUsed(); 
+        RequestToPlaceBomb?.Invoke();
+    }
+
+    private void RequestThrowBomb(InputAction.CallbackContext context)
+    {
+        if (!IsOwner) return;
+
+        RequestToThrowBomb?.Invoke();
+    }
+
+    private void AttemptToPlaceBomb(bool canPlaceBomb, BombSO selectedBomb)
+    {
+        if (!canCombat || !canPlaceBomb) return;
+
+        selectedBombData = selectedBomb;
+
         PlaceBombServerRpc();
     }
 
-    private void OnThrowBombPerformed(InputAction.CallbackContext context)
+    private void AttemptToThrowBomb(bool canThrowBomb, BombSO selectedBomb)
     {
-        if (!IsOwner || !canCombat || !brl.IsReady()) return;
+        if (!canCombat || !canThrowBomb) return;
+
+        selectedBombData = selectedBomb;
 
         var (throwVelocity, _) = GetStrengthAndVelocity();
-
-        brl.BombUsed();
         ThrowBombServerRpc(rb.position, throwVelocity + rb.linearVelocity);
     }
-
+    
     [ServerRpc]
     private void PlaceBombServerRpc()
     {
@@ -130,7 +155,9 @@ public class PlayerCombat : NetworkBehaviour
 
         if (bombComponent != null)
         {
-            bombComponent.InitializeAndThrow(Vector2.zero);
+            bombComponent.InitializeAndThrow(Vector2.zero, selectedBombData);
+
+            UsedBomb?.Invoke();
         }
     }
 
@@ -165,7 +192,9 @@ public class PlayerCombat : NetworkBehaviour
 
         if (bombComponent != null)
         {
-            bombComponent.InitializeAndThrow(throwVelocity);
+            bombComponent.InitializeAndThrow(throwVelocity, selectedBombData);
+
+            UsedBomb?.Invoke();
         }
     }
 }

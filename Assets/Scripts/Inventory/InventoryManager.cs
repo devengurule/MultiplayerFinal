@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
@@ -6,7 +7,9 @@ using UnityEngine.InputSystem;
 public class InventoryManager : NetworkBehaviour
 {
     [SerializeField] private List<InventorySlot> inventorySlots;
-    [SerializeField] private Slot startingSlot;
+    [SerializeField] private Slot currentSlot;
+    public static event Action<bool, BombSO> PlaceBombDecision;
+    public static event Action<bool, BombSO> ThrowBombDecision;
     private Controls controls;
     private int slotIndex;
 
@@ -21,6 +24,10 @@ public class InventoryManager : NetworkBehaviour
 
         controls.PlayerMap.SwitchBombs.performed += SwitchSelectedSlot;
 
+        PlayerCombat.RequestToPlaceBomb += CheckCanPlaceBomb;
+        PlayerCombat.RequestToThrowBomb += CheckCanThrowBomb;
+        PlayerCombat.UsedBomb += BombUsed;
+
         SetSlotIndex();
 
         // Set slot index to 0 if the currently selected slot doesnt exist
@@ -34,6 +41,46 @@ public class InventoryManager : NetworkBehaviour
         controls.PlayerMap.SwitchBombs.performed -= SwitchSelectedSlot;
 
         controls.PlayerMap.Disable();
+
+        PlayerCombat.RequestToPlaceBomb -= CheckCanPlaceBomb;
+        PlayerCombat.RequestToThrowBomb -= CheckCanThrowBomb;
+        PlayerCombat.UsedBomb -= BombUsed;
+    }
+
+    private void CheckCanPlaceBomb()
+    {
+        int index = slotIndex % inventorySlots.Count;
+
+        InventorySlot selectedSlot = inventorySlots[index];
+
+        bool useDecision = CanUseBomb(selectedSlot);
+
+        PlaceBombDecision?.Invoke(useDecision, selectedSlot.currentBomb);
+    }
+
+    private void CheckCanThrowBomb()
+    {
+        int index = slotIndex % inventorySlots.Count;
+
+        InventorySlot selectedSlot = inventorySlots[index];
+
+        bool useDecision = CanUseBomb(selectedSlot);
+
+        ThrowBombDecision?.Invoke(useDecision, selectedSlot.currentBomb);
+    }
+
+    private bool CanUseBomb(InventorySlot selectedSlot)
+    {
+        return selectedSlot.CanUseBomb();
+    }
+
+    private void BombUsed()
+    {
+        int index = slotIndex % inventorySlots.Count;
+
+        InventorySlot selectedSlot = inventorySlots[index];
+
+        selectedSlot.UseBomb();
     }
 
     private void SwitchSelectedSlot(InputAction.CallbackContext context)
@@ -48,7 +95,7 @@ public class InventoryManager : NetworkBehaviour
 
         for (int i = 0; i < inventorySlots.Count; i++)
         {
-            if (inventorySlots[i].slotId == startingSlot)
+            if (inventorySlots[i].slotId == currentSlot)
             {
                 slotIndex = i;
 
@@ -69,5 +116,15 @@ public class InventoryManager : NetworkBehaviour
 
         // Turn on the selected slots highlight
         inventorySlots[index].highlight.SetActive(true);
+
+        // Update the current slot id
+        currentSlot = inventorySlots[index].slotId;
+    }
+
+    public BombSO GetCurrentBombData()
+    {
+        int index = slotIndex % inventorySlots.Count;
+
+        return inventorySlots[index].currentBomb;
     }
 }

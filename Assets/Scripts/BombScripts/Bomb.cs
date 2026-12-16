@@ -22,11 +22,11 @@ public class Bomb : NetworkBehaviour
     }
 
     // InitializeAndThrow is the method used for making instances of bombs.
-    public void InitializeAndThrow(Vector2 throwVelocity, int dmg = 1, float kb = 15f, float radius = 1f)
+    public void InitializeAndThrow(Vector2 throwVelocity, BombSO bombData)
     {
-        damage = dmg;
-        knockbackForce = kb;
-        aoeRadius = radius;
+        damage = bombData.damage;
+        knockbackForce = bombData.knockback;
+        aoeRadius = bombData.radius;
 
         if (rb != null)
         {
