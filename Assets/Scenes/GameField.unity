@@ -1033,7 +1033,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1592122301}
     m_Modifications:
     - target: {fileID: 149148911970491700, guid: 0b102f0cc2acee646b599279343c1b87, type: 3}
       propertyPath: m_SortingOrder
@@ -1045,11 +1045,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7711846382557441483, guid: 0b102f0cc2acee646b599279343c1b87, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -30.31
+      value: -32.97595
       objectReference: {fileID: 0}
     - target: {fileID: 7711846382557441483, guid: 0b102f0cc2acee646b599279343c1b87, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.5800009
+      value: 0.88502085
       objectReference: {fileID: 0}
     - target: {fileID: 7711846382557441483, guid: 0b102f0cc2acee646b599279343c1b87, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1100,6 +1100,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0b102f0cc2acee646b599279343c1b87, type: 3}
+--- !u!4 &33121690 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7711846382557441483, guid: 0b102f0cc2acee646b599279343c1b87, type: 3}
+  m_PrefabInstance: {fileID: 33121689}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &42215058
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1990,7 +1995,7 @@ GameObject:
   - component: {fileID: 71163650}
   - component: {fileID: 71163649}
   - component: {fileID: 71163652}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2583,6 +2588,7 @@ GameObject:
   m_Component:
   - component: {fileID: 108246295}
   - component: {fileID: 108246294}
+  - component: {fileID: 108246296}
   m_Layer: 0
   m_Name: SpawningPad (2)
   m_TagString: Untagged
@@ -2665,6 +2671,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 835673776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &108246296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 108246293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0748c2b35944942900bcfa6a305e3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PadData
 --- !u!1001 &110505515
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4074,6 +4092,7 @@ GameObject:
   m_Component:
   - component: {fileID: 166124932}
   - component: {fileID: 166124931}
+  - component: {fileID: 166124933}
   m_Layer: 0
   m_Name: SpawningPad (19)
   m_TagString: Untagged
@@ -4156,25 +4175,45 @@ Transform:
   m_Children: []
   m_Father: {fileID: 835673776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &166124933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 166124930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0748c2b35944942900bcfa6a305e3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PadData
 --- !u!1001 &174566614
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1592122301}
     m_Modifications:
     - target: {fileID: 3554016271223864196, guid: 56e6b66ac4c662b4cbbda639b14da68c, type: 3}
       propertyPath: m_Name
       value: DestructibleRock_M (25)
       objectReference: {fileID: 0}
     - target: {fileID: 7135111168908422458, guid: 56e6b66ac4c662b4cbbda639b14da68c, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5000001
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135111168908422458, guid: 56e6b66ac4c662b4cbbda639b14da68c, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5000001
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135111168908422458, guid: 56e6b66ac4c662b4cbbda639b14da68c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -28.99
+      value: -31.65595
       objectReference: {fileID: 0}
     - target: {fileID: 7135111168908422458, guid: 56e6b66ac4c662b4cbbda639b14da68c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.96
+      value: 0.26501995
       objectReference: {fileID: 0}
     - target: {fileID: 7135111168908422458, guid: 56e6b66ac4c662b4cbbda639b14da68c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4225,6 +4264,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 56e6b66ac4c662b4cbbda639b14da68c, type: 3}
+--- !u!4 &174566615 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7135111168908422458, guid: 56e6b66ac4c662b4cbbda639b14da68c, type: 3}
+  m_PrefabInstance: {fileID: 174566614}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &177912249
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4301,7 +4345,7 @@ GameObject:
   - component: {fileID: 183389045}
   - component: {fileID: 183389046}
   - component: {fileID: 183389050}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ShrinkingArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5658,6 +5702,7 @@ GameObject:
   m_Component:
   - component: {fileID: 235877793}
   - component: {fileID: 235877792}
+  - component: {fileID: 235877794}
   m_Layer: 0
   m_Name: SpawningPad (11)
   m_TagString: Untagged
@@ -5740,6 +5785,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 835673776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &235877794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 235877791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0748c2b35944942900bcfa6a305e3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PadData
 --- !u!1001 &236247432
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8171,7 +8228,7 @@ GameObject:
   - component: {fileID: 382821413}
   - component: {fileID: 382821412}
   - component: {fileID: 382821415}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8900,6 +8957,7 @@ GameObject:
   m_Component:
   - component: {fileID: 410215442}
   - component: {fileID: 410215441}
+  - component: {fileID: 410215443}
   m_Layer: 0
   m_Name: SpawningPad (10)
   m_TagString: Untagged
@@ -8982,6 +9040,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 835673776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &410215443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 410215440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0748c2b35944942900bcfa6a305e3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PadData
 --- !u!1001 &413622666
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9328,7 +9398,7 @@ GameObject:
   - component: {fileID: 440011043}
   - component: {fileID: 440011042}
   - component: {fileID: 440011045}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11575,6 +11645,7 @@ GameObject:
   m_Component:
   - component: {fileID: 540889709}
   - component: {fileID: 540889708}
+  - component: {fileID: 540889710}
   m_Layer: 0
   m_Name: SpawningPad (8)
   m_TagString: Untagged
@@ -11657,6 +11728,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 835673776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &540889710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 540889707}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0748c2b35944942900bcfa6a305e3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PadData
 --- !u!1001 &544998392
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11729,6 +11812,7 @@ GameObject:
   m_Component:
   - component: {fileID: 549685713}
   - component: {fileID: 549685712}
+  - component: {fileID: 549685714}
   m_Layer: 0
   m_Name: SpawningPad (17)
   m_TagString: Untagged
@@ -11811,6 +11895,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 835673776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &549685714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 549685711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0748c2b35944942900bcfa6a305e3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PadData
 --- !u!1001 &552326414
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14524,7 +14620,7 @@ GameObject:
   - component: {fileID: 673107798}
   - component: {fileID: 673107797}
   - component: {fileID: 673107800}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15706,6 +15802,7 @@ GameObject:
   m_Component:
   - component: {fileID: 732224321}
   - component: {fileID: 732224320}
+  - component: {fileID: 732224322}
   m_Layer: 0
   m_Name: SpawningPad (18)
   m_TagString: Untagged
@@ -15788,6 +15885,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 835673776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &732224322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 732224319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0748c2b35944942900bcfa6a305e3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PadData
 --- !u!1001 &735000660
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16335,6 +16444,7 @@ GameObject:
   - component: {fileID: 748476969}
   - component: {fileID: 748476970}
   - component: {fileID: 748476971}
+  - component: {fileID: 748476972}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -16490,6 +16600,103 @@ MonoBehaviour:
   - {fileID: 1279076514}
   - {fileID: 1745324050}
   currentSlot: 0
+--- !u!82 &748476972
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 748476963}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: -4055366469559703508, guid: fb267e48cec803e44869dd269cbe0c1c, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &751827620
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16624,6 +16831,7 @@ GameObject:
   m_Component:
   - component: {fileID: 755020522}
   - component: {fileID: 755020521}
+  - component: {fileID: 755020523}
   m_Layer: 0
   m_Name: SpawningPad (14)
   m_TagString: Untagged
@@ -16706,6 +16914,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 835673776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &755020523
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 755020520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0748c2b35944942900bcfa6a305e3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PadData
 --- !u!1001 &757354859
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17174,6 +17394,7 @@ GameObject:
   m_Component:
   - component: {fileID: 776986341}
   - component: {fileID: 776986340}
+  - component: {fileID: 776986342}
   m_Layer: 0
   m_Name: SpawningPad (13)
   m_TagString: Untagged
@@ -17256,6 +17477,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 835673776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &776986342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776986339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0748c2b35944942900bcfa6a305e3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PadData
 --- !u!1001 &781808925
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18129,7 +18362,7 @@ GameObject:
   - component: {fileID: 822197584}
   - component: {fileID: 822197585}
   - component: {fileID: 822197586}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: CircleBarrier
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18486,27 +18719,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3b9a27d101ffa24ab783ce108fa7c9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  <spawnPosition>k__BackingField:
-  - {fileID: 1038594301}
-  - {fileID: 1434764434}
-  - {fileID: 2086931091}
-  - {fileID: 108246295}
-  - {fileID: 1023270723}
-  - {fileID: 1476701037}
-  - {fileID: 906185244}
-  - {fileID: 549685713}
-  - {fileID: 732224321}
-  - {fileID: 166124932}
-  - {fileID: 1413059881}
-  - {fileID: 1106544812}
-  - {fileID: 776986341}
-  - {fileID: 755020522}
-  - {fileID: 1980846984}
-  - {fileID: 1466513472}
-  - {fileID: 540889709}
-  - {fileID: 1469801824}
-  - {fileID: 410215442}
-  - {fileID: 235877793}
+  <spawnPads>k__BackingField:
+  - {fileID: 1038594299}
+  - {fileID: 1434764432}
+  - {fileID: 2086931089}
+  - {fileID: 108246293}
+  - {fileID: 1023270721}
+  - {fileID: 1476701035}
+  - {fileID: 906185242}
+  - {fileID: 549685711}
+  - {fileID: 732224319}
+  - {fileID: 166124930}
+  - {fileID: 1413059879}
+  - {fileID: 1106544810}
+  - {fileID: 776986339}
+  - {fileID: 755020520}
+  - {fileID: 1980846982}
+  - {fileID: 1466513470}
+  - {fileID: 540889707}
+  - {fileID: 1469801822}
+  - {fileID: 410215440}
+  - {fileID: 235877791}
 --- !u!1001 &839755000
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19992,6 +20225,7 @@ GameObject:
   m_Component:
   - component: {fileID: 906185244}
   - component: {fileID: 906185243}
+  - component: {fileID: 906185245}
   m_Layer: 0
   m_Name: SpawningPad (16)
   m_TagString: Untagged
@@ -20074,6 +20308,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 835673776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &906185245
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 906185242}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0748c2b35944942900bcfa6a305e3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PadData
 --- !u!1001 &911073744
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21483,7 +21729,7 @@ GameObject:
   - component: {fileID: 960001993}
   - component: {fileID: 960001992}
   - component: {fileID: 960001995}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (11)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22437,7 +22683,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1592122301}
     m_Modifications:
     - target: {fileID: 4130535705749453685, guid: 0b102f0cc2acee646b599279343c1b87, type: 3}
       propertyPath: m_Name
@@ -22445,11 +22691,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7711846382557441483, guid: 0b102f0cc2acee646b599279343c1b87, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -31.53
+      value: -34.19595
       objectReference: {fileID: 0}
     - target: {fileID: 7711846382557441483, guid: 0b102f0cc2acee646b599279343c1b87, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.17
+      value: -0.52498
       objectReference: {fileID: 0}
     - target: {fileID: 7711846382557441483, guid: 0b102f0cc2acee646b599279343c1b87, type: 3}
       propertyPath: m_LocalPosition.z
@@ -22500,6 +22746,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0b102f0cc2acee646b599279343c1b87, type: 3}
+--- !u!4 &970786151 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7711846382557441483, guid: 0b102f0cc2acee646b599279343c1b87, type: 3}
+  m_PrefabInstance: {fileID: 970786150}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &976356605
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23330,6 +23581,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1023270723}
   - component: {fileID: 1023270722}
+  - component: {fileID: 1023270724}
   m_Layer: 0
   m_Name: SpawningPad (3)
   m_TagString: Untagged
@@ -23412,6 +23664,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 835673776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1023270724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1023270721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0748c2b35944942900bcfa6a305e3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PadData
 --- !u!1001 &1024044208
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23732,6 +23996,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1038594301}
   - component: {fileID: 1038594300}
+  - component: {fileID: 1038594302}
   m_Layer: 0
   m_Name: SpawningPad (1)
   m_TagString: Untagged
@@ -23814,6 +24079,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 835673776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1038594302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1038594299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0748c2b35944942900bcfa6a305e3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1001 &1038609405
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24842,7 +25119,7 @@ GameObject:
   - component: {fileID: 1076891388}
   - component: {fileID: 1076891387}
   - component: {fileID: 1076891390}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25316,6 +25593,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1106544812}
   - component: {fileID: 1106544811}
+  - component: {fileID: 1106544813}
   m_Layer: 0
   m_Name: SpawningPad (12)
   m_TagString: Untagged
@@ -25398,6 +25676,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 835673776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1106544813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1106544810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0748c2b35944942900bcfa6a305e3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PadData
 --- !u!1001 &1111676487
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29750,7 +30040,7 @@ GameObject:
   - component: {fileID: 1326422320}
   - component: {fileID: 1326422319}
   - component: {fileID: 1326422322}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (9)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30531,7 +30821,7 @@ GameObject:
   - component: {fileID: 1382157458}
   - component: {fileID: 1382157457}
   - component: {fileID: 1382157460}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31102,7 +31392,7 @@ GameObject:
   - component: {fileID: 1394043457}
   - component: {fileID: 1394043456}
   - component: {fileID: 1394043459}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (10)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32088,6 +32378,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1413059881}
   - component: {fileID: 1413059880}
+  - component: {fileID: 1413059882}
   m_Layer: 0
   m_Name: SpawningPad (6)
   m_TagString: Untagged
@@ -32170,21 +32461,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 835673776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1413059882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1413059879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0748c2b35944942900bcfa6a305e3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PadData
 --- !u!1001 &1428426772
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1592122301}
     m_Modifications:
     - target: {fileID: 145177860137292580, guid: 29eabf3732efe5e45b4470e1db2cbb88, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -30.23
+      value: -32.89595
       objectReference: {fileID: 0}
     - target: {fileID: 145177860137292580, guid: 29eabf3732efe5e45b4470e1db2cbb88, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.52
+      value: -0.17498004
       objectReference: {fileID: 0}
     - target: {fileID: 145177860137292580, guid: 29eabf3732efe5e45b4470e1db2cbb88, type: 3}
       propertyPath: m_LocalPosition.z
@@ -32239,6 +32542,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 29eabf3732efe5e45b4470e1db2cbb88, type: 3}
+--- !u!4 &1428426773 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 145177860137292580, guid: 29eabf3732efe5e45b4470e1db2cbb88, type: 3}
+  m_PrefabInstance: {fileID: 1428426772}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1434764432
 GameObject:
   m_ObjectHideFlags: 0
@@ -32249,6 +32557,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1434764434}
   - component: {fileID: 1434764433}
+  - component: {fileID: 1434764435}
   m_Layer: 0
   m_Name: SpawningPad
   m_TagString: Untagged
@@ -32331,6 +32640,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 835673776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1434764435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1434764432}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0748c2b35944942900bcfa6a305e3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PadData
 --- !u!1001 &1441746055
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32889,6 +33210,83 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4019087352592713964, guid: a60cd6dd58f242944a869791d628c5ef, type: 3}
   m_PrefabInstance: {fileID: 1462585457}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1462991798
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1462991799}
+  - component: {fileID: 1462991801}
+  - component: {fileID: 1462991800}
+  m_Layer: 0
+  m_Name: Collectibles
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1462991799
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1462991798}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.01, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1462991800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1462991798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0e8289095c2e5e478cf7bbdc533d439, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  ShowTopMostFoldoutHeaderGroup: 1
+  initalCollectibleCount: 20
+  spawningRadius: 29
+  collectiblePrefab: {fileID: 2947618403266439736, guid: 688eca1a57a52194a80dcff375bd0a15, type: 3}
+  collectibleFolder: {fileID: 1462991799}
+--- !u!114 &1462991801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1462991798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 3070858769
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!1001 &1465058340
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32961,6 +33359,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1466513472}
   - component: {fileID: 1466513471}
+  - component: {fileID: 1466513473}
   m_Layer: 0
   m_Name: SpawningPad (7)
   m_TagString: Untagged
@@ -33043,6 +33442,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 835673776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1466513473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1466513470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0748c2b35944942900bcfa6a305e3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PadData
 --- !u!1001 &1467905664
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33177,6 +33588,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1469801824}
   - component: {fileID: 1469801823}
+  - component: {fileID: 1469801825}
   m_Layer: 0
   m_Name: SpawningPad (9)
   m_TagString: Untagged
@@ -33259,6 +33671,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 835673776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1469801825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1469801822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0748c2b35944942900bcfa6a305e3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PadData
 --- !u!1001 &1473296730
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33455,6 +33879,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1476701037}
   - component: {fileID: 1476701036}
+  - component: {fileID: 1476701038}
   m_Layer: 0
   m_Name: SpawningPad (5)
   m_TagString: Untagged
@@ -33537,6 +33962,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 835673776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1476701038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1476701035}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0748c2b35944942900bcfa6a305e3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PadData
 --- !u!1001 &1477224861
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -35824,7 +36261,7 @@ GameObject:
   - component: {fileID: 1558715808}
   - component: {fileID: 1558715807}
   - component: {fileID: 1558715810}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36911,6 +37348,10 @@ Transform:
   - {fileID: 738335553}
   - {fileID: 1187572472}
   - {fileID: 1538600451}
+  - {fileID: 970786151}
+  - {fileID: 174566615}
+  - {fileID: 33121690}
+  - {fileID: 1428426773}
   m_Father: {fileID: 198498419}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1593215267
@@ -38222,7 +38663,7 @@ GameObject:
   - component: {fileID: 1664720875}
   - component: {fileID: 1664720874}
   - component: {fileID: 1664720877}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44432,7 +44873,7 @@ GameObject:
   - component: {fileID: 1933916477}
   - component: {fileID: 1933916476}
   - component: {fileID: 1933916479}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45297,6 +45738,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1980846984}
   - component: {fileID: 1980846983}
+  - component: {fileID: 1980846985}
   m_Layer: 0
   m_Name: SpawningPad (15)
   m_TagString: Untagged
@@ -45379,6 +45821,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 835673776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1980846985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1980846982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0748c2b35944942900bcfa6a305e3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PadData
 --- !u!1001 &1981204578
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -47036,6 +47490,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2086931091}
   - component: {fileID: 2086931090}
+  - component: {fileID: 2086931092}
   m_Layer: 0
   m_Name: SpawningPad (4)
   m_TagString: Untagged
@@ -47118,6 +47573,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 835673776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2086931092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2086931089}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0748c2b35944942900bcfa6a305e3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PadData
 --- !u!1001 &2090501546
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48898,8 +49365,5 @@ SceneRoots:
   - {fileID: 561221760}
   - {fileID: 198498419}
   - {fileID: 183389049}
-  - {fileID: 970786150}
-  - {fileID: 174566614}
-  - {fileID: 33121689}
-  - {fileID: 1428426772}
   - {fileID: 835673776}
+  - {fileID: 1462991799}

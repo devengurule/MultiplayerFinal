@@ -34,18 +34,13 @@ public class BombCollectible : NetworkBehaviour
         DestroySelfRpc();
     }
 
-    [Rpc(SendTo.Server)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
     private void DestroySelfRpc()
     {
         if (NetworkObject != null && NetworkObject.IsSpawned)
         {
             NetworkObject.Despawn(false);
+            Destroy(gameObject);
         }
-    }
-
-    public override void OnNetworkDespawn()
-    {
-        Destroy(gameObject);
-        base.OnNetworkDespawn();
     }
 }

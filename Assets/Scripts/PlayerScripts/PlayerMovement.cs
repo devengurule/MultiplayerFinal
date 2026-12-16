@@ -9,6 +9,8 @@ public class PlayerMovement : NetworkBehaviour
     private Vector2 moveInput;
     private Rigidbody2D rb;
 
+    private bool canMove = true;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -23,6 +25,11 @@ public class PlayerMovement : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
+        if (IsServer)
+        {
+            NetworkManager.Singleton.SceneManager.OnSceneEvent += HandleSceneEvent;
+        }
+
         if (!IsOwner) return;
 
         controls.PlayerMap.Enable();
@@ -33,6 +40,11 @@ public class PlayerMovement : NetworkBehaviour
 
     public override void OnNetworkDespawn()
     {
+        if (IsServer && NetworkManager.Singleton != null)
+        {
+            NetworkManager.Singleton.SceneManager.OnSceneEvent -= HandleSceneEvent;
+        }
+
         if (!IsOwner) return;
 
         controls.PlayerMap.Move.performed -= OnMove;
@@ -41,9 +53,36 @@ public class PlayerMovement : NetworkBehaviour
         controls.PlayerMap.Disable();
     }
 
+    private void HandleSceneEvent(SceneEvent sceneEvent)
+    {
+        if (!IsServer) return;
+        if (sceneEvent.SceneName != "GameField") return;
+        if (sceneEvent.SceneEventType != SceneEventType.LoadEventCompleted) return;
+
+        SpawningPadManager manager = FindAnyObjectByType<SpawningPadManager>();
+
+        if (manager == null) return;
+
+        Transform pad = manager.GetRandomPad();
+
+        if (pad == null) return;
+
+        MoveToSpawnPadRpc(pad.position);
+    }
+
+    [Rpc(SendTo.Owner)]
+    private void MoveToSpawnPadRpc(Vector3 position)
+    {
+        //canMove = false;
+
+        transform.position = position;
+    }
+
     private void OnMove(InputAction.CallbackContext context)
     {
         moveInput = context.ReadValue<Vector2>();
+
+        if (!canMove) moveInput = Vector2.zero;
     }
     private void OnMoveCancelled(InputAction.CallbackContext context)
     {

@@ -49,7 +49,8 @@ public class DestructibleObject : NetworkBehaviour
         {
             OnDead?.Invoke();
 
-            this.NetworkObject.Despawn();
+            NetworkObject.Despawn(false);
+            Destroy(gameObject);
 
             return;
         }

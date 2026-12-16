@@ -69,7 +69,8 @@ public class Bomb : NetworkBehaviour
         }
 
         ExplosionAnimClientRpc(transform.position, new Vector3 (aoeRadius, aoeRadius, 1f), sfxId);
-        NetworkObject.Despawn(true);
+        NetworkObject.Despawn(false);
+        Destroy(gameObject);
     }
 
     // This handles the explosion animation, which is purely client-side.
