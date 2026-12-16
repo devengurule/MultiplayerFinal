@@ -5,8 +5,6 @@ TagManager:
   serializedVersion: 3
   tags:
   - Bomb
-  - InventorySlot
-  - Collectible
   layers:
   - Default
   - TransparentFX
@@ -44,14 +42,20 @@ TagManager:
   - name: Background
     uniqueID: 2346125079
     locked: 0
-  - name: Default
-    uniqueID: 0
+  - name: PlayArea
+    uniqueID: 3975172547
     locked: 0
   - name: Destructible
     uniqueID: 2667672091
     locked: 0
+  - name: Default
+    uniqueID: 0
+    locked: 0
   - name: Cursor
     uniqueID: 2895848973
+    locked: 0
+  - name: New Layer 5
+    uniqueID: 2784353937
     locked: 0
   m_RenderingLayers:
   - Default
