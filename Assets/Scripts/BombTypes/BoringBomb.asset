@@ -17,7 +17,7 @@ MonoBehaviour:
   <scale>k__BackingField: {x: 1, y: 1, z: 1}
   <icon>k__BackingField: {fileID: -6192080874108288493, guid: ea078d55fdfb6494dac68902350aee13, type: 3}
   <baseAmount>k__BackingField: 2
-  <isUnlimited>k__BackingField: 1
+  <isUnlimited>k__BackingField: 0
   <damage>k__BackingField: 1
   <radius>k__BackingField: 1
   <knockback>k__BackingField: 10

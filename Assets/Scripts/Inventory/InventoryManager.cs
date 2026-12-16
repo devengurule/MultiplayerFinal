@@ -20,32 +20,36 @@ public class InventoryManager : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
+        if (!IsClient) return;
+
         controls.PlayerMap.Enable();
 
         controls.PlayerMap.SwitchBombs.performed += SwitchSelectedSlot;
 
         PlayerCombat.RequestToPlaceBomb += CheckCanPlaceBomb;
         PlayerCombat.RequestToThrowBomb += CheckCanThrowBomb;
-        PlayerCombat.UsedBomb += BombUsed;
+        PlayerCombat.UseBomb += BombUsed;
         CollectibleCollision.AddNewBomb += AddNewBomb;
 
         SetSlotIndex();
 
         // Set slot index to 0 if the currently selected slot doesnt exist
         slotIndex = slotIndex != -1 ? slotIndex : 0;
-
+        
         UpdateSelectedSlot();
     }
 
     public override void OnNetworkDespawn()
     {
+        if (!IsClient) return;
+
         controls.PlayerMap.SwitchBombs.performed -= SwitchSelectedSlot;
 
         controls.PlayerMap.Disable();
 
         PlayerCombat.RequestToPlaceBomb -= CheckCanPlaceBomb;
         PlayerCombat.RequestToThrowBomb -= CheckCanThrowBomb;
-        PlayerCombat.UsedBomb -= BombUsed;
+        PlayerCombat.UseBomb -= BombUsed;
         CollectibleCollision.AddNewBomb -= AddNewBomb;
     }
 

@@ -10,7 +10,7 @@ public class PlayerCombat : NetworkBehaviour
     [SerializeField] private BombSO[] bombTypes;
     public static event Action RequestToPlaceBomb;
     public static event Action RequestToThrowBomb;
-    public static event Action UsedBomb;
+    public static event Action UseBomb;
     private Controls controls;
     private bool canCombat = true;
     private Rigidbody2D rb;
@@ -24,6 +24,8 @@ public class PlayerCombat : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
+        if (!IsOwner) return;
+
         controls.PlayerMap.Enable();
 
         controls.PlayerMap.PlaceBomb.performed += RequestPlaceBomb;
@@ -37,6 +39,8 @@ public class PlayerCombat : NetworkBehaviour
 
     public override void OnNetworkDespawn()
     {
+        if (!IsOwner) return;
+
         controls.PlayerMap.PlaceBomb.performed -= RequestPlaceBomb;
         controls.PlayerMap.ThrowBomb.performed -= RequestThrowBomb;
 
@@ -130,6 +134,12 @@ public class PlayerCombat : NetworkBehaviour
 
         ThrowBombServerRpc(rb.position, throwVelocity, bombIndex);
     }
+
+    [Rpc(SendTo.Owner)]
+    private void UseBombRpc()
+    {
+        UseBomb?.Invoke();
+    }
     
     [Rpc(SendTo.Server)]
     private void PlaceBombServerRpc(int bombIndex)
@@ -167,7 +177,7 @@ public class PlayerCombat : NetworkBehaviour
         {
             bombComponent.InitializeAndThrow(Vector2.zero, bombData);
 
-            UsedBomb?.Invoke();
+            UseBombRpc();
         }
     }
 
@@ -206,7 +216,7 @@ public class PlayerCombat : NetworkBehaviour
         {
             bombComponent.InitializeAndThrow(throwVelocity, bombData);
 
-            UsedBomb?.Invoke();
+            UseBombRpc();
         }
     }
 }

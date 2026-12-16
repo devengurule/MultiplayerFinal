@@ -145,7 +145,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1546910254
+  GlobalObjectIdHash: 2302459655
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -202,12 +202,12 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   bombList:
   - key: {fileID: 11400000, guid: 7df0d8d4280d09d40bed7e1c5c91e667, type: 2}
-    value: 1
+    value: 5
   - key: {fileID: 11400000, guid: a0a85f74723e7014e8dde27d0fe90a8e, type: 2}
-    value: 40
+    value: 30
   - key: {fileID: 11400000, guid: 9ab3704f19cd1d541accc494b552d56b, type: 2}
     value: 25
   - key: {fileID: 11400000, guid: 4192828ea11a5894f9e3d57936b0f220, type: 2}
     value: 30
   - key: {fileID: 11400000, guid: ad2eb5538523a3940b888ce9410731e0, type: 2}
-    value: 4
+    value: 10
