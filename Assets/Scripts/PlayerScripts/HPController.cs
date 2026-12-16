@@ -48,8 +48,6 @@ public class HPController : NetworkBehaviour
         {
             OnDead?.Invoke();
 
-            GetComponent<AudioSource>().PlayOneShot(GameManager.instance.sfxController.GetAudioClip(SFX.failure));
-
             GameManager.instance.lobbyManager.PlayerDiedRpc();
 
             return;

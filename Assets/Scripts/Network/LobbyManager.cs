@@ -196,7 +196,10 @@ public class LobbyManager : NetworkBehaviour
 
             if (player != null && player.IsSpawned)
             {
-                player.Despawn(true);
+                player.Despawn(false);
+                Destroy(player.gameObject);
+
+                GameLostRpc(id);
             }
         }
 
@@ -232,5 +235,13 @@ public class LobbyManager : NetworkBehaviour
         GetComponent<AudioSource>().PlayOneShot(GameManager.instance.sfxController.GetAudioClip(SFX.victory));
 
         GameManager.instance.WinGame();
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void GameLostRpc(ulong loserId)
+    {
+        if (NetworkManager.Singleton.LocalClientId != loserId) return;
+
+        GetComponent<AudioSource>().PlayOneShot(GameManager.instance.sfxController.GetAudioClip(SFX.failure));
     }
 }
