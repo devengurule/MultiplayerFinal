@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1273aa92956f8de40be0f42b7f120f76, type: 3}
   m_Name: FatBomb
   m_EditorClassIdentifier: Assembly-CSharp::BombSO
+  <sfxId>k__BackingField: 3
   <color>k__BackingField: {r: 0.9372549, g: 0.9882353, b: 0.3647059, a: 1}
   <scale>k__BackingField: {x: 1.2, y: 1.2, z: 1.2}
   <icon>k__BackingField: {fileID: 6453224702822066888, guid: 719462cc0706e4d47932beb50eb560ed, type: 3}

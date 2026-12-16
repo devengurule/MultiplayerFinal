@@ -11,6 +11,7 @@ public class Bomb : NetworkBehaviour
     public float timer { get; private set; }
     private GameObject Explosion;
     private Rigidbody2D rb;
+    private SFX sfxId;
 
     private void Awake()
     {
@@ -26,6 +27,7 @@ public class Bomb : NetworkBehaviour
         damage = bombData.damage;
         knockbackForce = bombData.knockback;
         aoeRadius = bombData.radius;
+        sfxId = bombData.sfxId;
 
         if (rb != null)
         {
@@ -58,17 +60,19 @@ public class Bomb : NetworkBehaviour
                 destruct.TakeDamageRpc(damage);
             }
         }
-        ExplosionAnimClientRpc(transform.position, new Vector3 (aoeRadius, aoeRadius, 1f));
+
+        ExplosionAnimClientRpc(transform.position, new Vector3 (aoeRadius, aoeRadius, 1f), sfxId);
         NetworkObject.Despawn(true);
     }
 
     // This handles the explosion animation, which is purely client-side.
     [Rpc(SendTo.ClientsAndHost)]
-    private void ExplosionAnimClientRpc(Vector2 blastPosition, Vector3 radius)
+    private void ExplosionAnimClientRpc(Vector2 blastPosition, Vector3 radius, SFX sfxId)
     {
         if (Explosion == null) { return; };
 
         GameObject ExplosionAnim = Instantiate(Explosion, blastPosition, transform.rotation);
         ExplosionAnim.GetComponent<ExplodeAnimation>().peakRadius = radius;
+        ExplosionAnim.GetComponent<ExplodeAnimation>().sfxId = sfxId;
     }
 }

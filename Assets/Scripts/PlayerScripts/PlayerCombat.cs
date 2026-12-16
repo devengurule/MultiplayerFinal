@@ -107,6 +107,8 @@ public class PlayerCombat : NetworkBehaviour
 
         selectedBombData = selectedBomb;
 
+        GetComponent<AudioSource>().PlayOneShot(GameManager.instance.sfxController.GetAudioClip(SFX.placeBomb));
+
         PlaceBombServerRpc();
     }
 
@@ -117,6 +119,9 @@ public class PlayerCombat : NetworkBehaviour
         selectedBombData = selectedBomb;
 
         var (throwVelocity, _) = GetStrengthAndVelocity();
+
+        GetComponent<AudioSource>().PlayOneShot(GameManager.instance.sfxController.GetAudioClip(SFX.throwBomb));
+
         ThrowBombServerRpc(rb.position, throwVelocity);
     }
     

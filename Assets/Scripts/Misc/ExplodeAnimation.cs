@@ -5,6 +5,7 @@ public class ExplodeAnimation : MonoBehaviour
     public Vector2 peakRadius = Vector2.one;
     [SerializeField] private float expandDuration = 0.19f;
     [SerializeField] private float totalLifetime = 1f;
+    public SFX sfxId { private get; set; }
 
     private float elapsed;
 
@@ -12,6 +13,11 @@ public class ExplodeAnimation : MonoBehaviour
     {
         elapsed = 0f;
         transform.localScale = new Vector3(0.01f, 0.01f, 1f);
+    }
+
+    private void Start()
+    {
+        GetComponent<AudioSource>().PlayOneShot(GameManager.instance.sfxController.GetAudioClip(sfxId));
     }
 
     private void Update()

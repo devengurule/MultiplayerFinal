@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
     private string playerUsername;
     private ConnectionManager session;
     public LobbyManager lobbyManager { get; private set; }
+    public SFXController sfxController { get; private set; }
 
     private void Awake()
     {
@@ -30,6 +31,8 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        sfxController = GetComponent<SFXController>();
+
         session = GetComponent<ConnectionManager>();
 
         session.OnSessionJoined += EnterRoom;

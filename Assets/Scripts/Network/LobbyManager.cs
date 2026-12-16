@@ -229,6 +229,8 @@ public class LobbyManager : NetworkBehaviour
     {
         if (NetworkManager.Singleton.LocalClientId != winnerId) return;
 
+        GetComponent<AudioSource>().PlayOneShot(GameManager.instance.sfxController.GetAudioClip(SFX.victory));
+
         GameManager.instance.WinGame();
     }
 }

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using System.Linq;
+using Unity.Netcode;
 using UnityEngine;
 
-public class BombCollectible : MonoBehaviour
+public class BombCollectible : NetworkBehaviour
 {
     [SerializeField] private Dictionary<BombSO, int> bombList = new Dictionary<BombSO, int>();
 
@@ -31,6 +31,21 @@ public class BombCollectible : MonoBehaviour
 
     public void DestroySelf()
     {
+        DestroySelfRpc();
+    }
+
+    [Rpc(SendTo.Server)]
+    private void DestroySelfRpc()
+    {
+        if (NetworkObject != null && NetworkObject.IsSpawned)
+        {
+            NetworkObject.Despawn(false);
+        }
+    }
+
+    public override void OnNetworkDespawn()
+    {
         Destroy(gameObject);
+        base.OnNetworkDespawn();
     }
 }

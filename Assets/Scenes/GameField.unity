@@ -1779,11 +1779,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d5fea806b9bab24ca8d705c14b7e641, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  slotId: 0
+  <slotId>k__BackingField: 0
   iSprite: {fileID: 990264761}
   refillImage: {fileID: 834841273}
-  highlight: {fileID: 1176536829}
+  <highlight>k__BackingField: {fileID: 0}
   iAmount: {fileID: 906488859}
+  <currentBomb>k__BackingField: {fileID: 0}
 --- !u!1 &481082992
 GameObject:
   m_ObjectHideFlags: 0
@@ -3407,7 +3408,6 @@ GameObject:
   - component: {fileID: 748476964}
   - component: {fileID: 748476969}
   - component: {fileID: 748476970}
-  - component: {fileID: 748476971}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -3545,21 +3545,6 @@ MonoBehaviour:
   AliveScreen: {fileID: 122976096}
   DeathScreen: {fileID: 1293094906}
   WinScreen: {fileID: 481082992}
---- !u!114 &748476971
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 748476963}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f0d54a6cdaa56664e8c827b16d4c181a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CanvasSlotManager
-  inventorySlots:
-  - {fileID: 439455219}
-  - {fileID: 1972215644}
 --- !u!1001 &786360893
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5740,6 +5725,135 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1176536829}
   m_CullTransparentMesh: 1
+--- !u!1 &1198961662
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1198961664}
+  - component: {fileID: 1198961663}
+  m_Layer: 0
+  m_Name: BackgroundMusic
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &1198961663
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1198961662}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 731597096468294530, guid: fb267e48cec803e44869dd269cbe0c1c, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: a36ab4f2a7e8714488bd68d156de9d48, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &1198961664
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1198961662}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 347.17276, y: 187.27246, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1200491649
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8568,11 +8682,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d5fea806b9bab24ca8d705c14b7e641, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  slotId: 1
+  <slotId>k__BackingField: 0
   iSprite: {fileID: 31211417}
   refillImage: {fileID: 1861309314}
-  highlight: {fileID: 357382883}
+  <highlight>k__BackingField: {fileID: 0}
   iAmount: {fileID: 559629200}
+  <currentBomb>k__BackingField: {fileID: 0}
 --- !u!114 &1972215645
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9523,6 +9638,7 @@ SceneRoots:
   - {fileID: 748476967}
   - {fileID: 888350203}
   - {fileID: 198498419}
+  - {fileID: 1198961664}
   - {fileID: 5321208413245194765}
   - {fileID: 1736407128}
   - {fileID: 1352667869}

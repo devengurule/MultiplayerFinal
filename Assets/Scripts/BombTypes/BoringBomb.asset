@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1273aa92956f8de40be0f42b7f120f76, type: 3}
   m_Name: BoringBomb
   m_EditorClassIdentifier: Assembly-CSharp::BombSO
+  <sfxId>k__BackingField: 1
   <color>k__BackingField: {r: 0.6679245, g: 0.6679245, b: 0.6679245, a: 1}
   <scale>k__BackingField: {x: 1, y: 1, z: 1}
   <icon>k__BackingField: {fileID: -6192080874108288493, guid: ea078d55fdfb6494dac68902350aee13, type: 3}

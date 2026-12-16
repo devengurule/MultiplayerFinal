@@ -40,11 +40,15 @@ public class HPController : NetworkBehaviour
     {
         if (SceneManager.GetActiveScene().name == "LobbyScene") return;
 
+        GetComponent<AudioSource>().PlayOneShot(GameManager.instance.sfxController.GetAudioClip(SFX.hurt));
+
         hp -= amount;
 
         if (hp <= 0)
         {
             OnDead?.Invoke();
+
+            GetComponent<AudioSource>().PlayOneShot(GameManager.instance.sfxController.GetAudioClip(SFX.failure));
 
             GameManager.instance.lobbyManager.PlayerDiedRpc();
 

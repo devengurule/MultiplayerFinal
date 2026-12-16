@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1273aa92956f8de40be0f42b7f120f76, type: 3}
   m_Name: RapidBomb
   m_EditorClassIdentifier: Assembly-CSharp::BombSO
+  <sfxId>k__BackingField: 5
   <color>k__BackingField: {r: 0.36525917, g: 0.36470586, b: 0.9882353, a: 1}
   <scale>k__BackingField: {x: 0.8, y: 0.8, z: 0.8}
   <icon>k__BackingField: {fileID: 8503419587455988276, guid: eade0c0cf7aa5ca488a0d2c509bb2a7d, type: 3}

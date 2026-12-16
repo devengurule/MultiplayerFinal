@@ -220,12 +220,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   ShowTopMostFoldoutHeaderGroup: 1
-  <damage>k__BackingField: 0
-  <knockbackForce>k__BackingField: 0
-  <aoeRadius>k__BackingField: 0
-  <timer>k__BackingField: 3
   sr: {fileID: 5606808640045901291}
   flash: {fileID: 1657532085846918739}
+  audioSource: {fileID: 0}
 --- !u!1 &6575769464805639065
 GameObject:
   m_ObjectHideFlags: 0

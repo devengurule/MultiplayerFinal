@@ -95,6 +95,8 @@ public class InventoryManager : NetworkBehaviour
 
                 collectible.GetComponent<BombCollectible>().DestroySelf();
 
+                GetComponent<AudioSource>().PlayOneShot(GameManager.instance.sfxController.GetAudioClip(SFX.powerUp));
+
                 return;
             }
         }

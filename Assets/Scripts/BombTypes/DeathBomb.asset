@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1273aa92956f8de40be0f42b7f120f76, type: 3}
   m_Name: DeathBomb
   m_EditorClassIdentifier: Assembly-CSharp::BombSO
+  <sfxId>k__BackingField: 2
   <color>k__BackingField: {r: 0, g: 0, b: 0, a: 1}
   <scale>k__BackingField: {x: 2, y: 2, z: 2}
   <icon>k__BackingField: {fileID: -2613247888821195678, guid: e9e2f4ffc8d7af747bfccb39198d2923, type: 3}
