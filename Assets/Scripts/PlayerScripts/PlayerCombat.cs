@@ -44,7 +44,7 @@ public class PlayerCombat : NetworkBehaviour
         controls.PlayerMap.Disable();
 
         InventoryManager.PlaceBombDecision -= AttemptToPlaceBomb;
-        InventoryManager.ThrowBombDecision += AttemptToThrowBomb;
+        InventoryManager.ThrowBombDecision -= AttemptToThrowBomb;
 
         MouseHoverCheck.IsHovering -= ToggleCombat;
     }
@@ -118,7 +118,7 @@ public class PlayerCombat : NetworkBehaviour
         selectedBombData = selectedBomb;
 
         var (throwVelocity, _) = GetStrengthAndVelocity();
-        ThrowBombServerRpc(rb.position, throwVelocity + rb.linearVelocity);
+        ThrowBombServerRpc(rb.position, throwVelocity);
     }
     
     [ServerRpc]

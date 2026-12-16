@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class RotateObject : MonoBehaviour
 {
+    [SerializeField] private float staticRotationSpeed = 0f;
     [SerializeField] private float rotationMultiplier = 70f;
 
     private Vector3 previousPosition;
@@ -18,7 +19,7 @@ public class RotateObject : MonoBehaviour
             previousPosition
         );
 
-        transform.Rotate(0, 0, distance * rotationMultiplier);
+        transform.Rotate(0, 0, staticRotationSpeed + (distance * rotationMultiplier));
 
         previousPosition = transform.position;
     }

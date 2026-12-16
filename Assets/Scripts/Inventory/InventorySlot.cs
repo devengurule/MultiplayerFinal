@@ -55,9 +55,21 @@ public class InventorySlot : MonoBehaviour
         iAmount.enabled = isEnabled;
     }
 
-    public void SetBomb(BombSO newBomb)
+    public void AddBomb(BombSO newBomb)
     {
         SetItemSprite(newBomb.icon, true);
+    }
+
+    private void RemoveBomb()
+    {
+        currentBomb = null;
+
+        iSprite.enabled = false;
+        refillImage.fillAmount = 0;
+
+        amount = 0;
+        iAmount.text = amount.ToString();
+        iAmount.enabled = false;
     }
 
     public bool CanUseBomb()
@@ -73,6 +85,9 @@ public class InventorySlot : MonoBehaviour
     {
         amount--;
         SetAmount(amount, true);
+
+        if (amount <= 0 && !currentBomb.isUnlimited) RemoveBomb();
+
         StartCoroutine(BombCooldown());
 
         if (currentBomb.isUnlimited && !inRecharge) StartCoroutine(BombRecharge());
