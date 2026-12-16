@@ -94,6 +94,8 @@ public class InventoryManager : NetworkBehaviour
                 slot.AddBomb(bomb);
 
                 collectible.GetComponent<BombCollectible>().DestroySelf();
+
+                return;
             }
         }
     }

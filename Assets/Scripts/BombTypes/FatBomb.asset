@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BombSO
   <color>k__BackingField: {r: 0.9372549, g: 0.9882353, b: 0.3647059, a: 1}
   <scale>k__BackingField: {x: 1.2, y: 1.2, z: 1.2}
-  <icon>k__BackingField: {fileID: -2613247888821195678, guid: e9e2f4ffc8d7af747bfccb39198d2923, type: 3}
+  <icon>k__BackingField: {fileID: 6453224702822066888, guid: 719462cc0706e4d47932beb50eb560ed, type: 3}
   <baseAmount>k__BackingField: 3
   <isUnlimited>k__BackingField: 0
   <damage>k__BackingField: 3
-  <radius>k__BackingField: 2
+  <radius>k__BackingField: 3
   <knockback>k__BackingField: 20
   <explosionDelay>k__BackingField: 5
   <cooldown>k__BackingField: 3

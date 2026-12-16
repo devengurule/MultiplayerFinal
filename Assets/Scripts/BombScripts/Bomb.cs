@@ -3,12 +3,12 @@ using UnityEngine;
 
 public class Bomb : NetworkBehaviour
 {
-    [field: SerializeField] public int damage { get; private set; }
-    [field: SerializeField] public float knockbackForce { get; private set; }
-    [field: SerializeField] public float aoeRadius { get; private set; }
-    [field: SerializeField] public float timer { get; private set; }
     [SerializeField] public SpriteRenderer sr;
     [SerializeField] public BombFlash flash;
+    public int damage { get; private set; }
+    public float knockbackForce { get; private set; }
+    public float aoeRadius { get; private set; }
+    public float timer { get; private set; }
     private GameObject Explosion;
     private Rigidbody2D rb;
 
@@ -16,11 +16,6 @@ public class Bomb : NetworkBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         Explosion = Resources.Load<GameObject>("Explosion");
-    }
-
-    public override void OnNetworkSpawn()
-    {
-        if (IsServer) { Invoke(nameof(Explode), timer); }
     }
 
     // InitializeAndThrow is the method used for making instances of bombs.
@@ -36,6 +31,9 @@ public class Bomb : NetworkBehaviour
         {
             rb.linearVelocity = throwVelocity;
         }
+
+        if (IsServer) { Invoke(nameof(Explode), bombData.explosionDelay); }
+        timer = bombData.explosionDelay;
 
         flash.StartFlashing();
     }
