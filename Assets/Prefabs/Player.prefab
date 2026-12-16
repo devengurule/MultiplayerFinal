@@ -298,6 +298,13 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   bombPrefab: {fileID: 1330977677116165889, guid: 35e9608f9b1b7034f97ce012301da96b, type: 3}
   throwForceRange: {x: 2, y: 10}
+  bombTypes:
+  - {fileID: 11400000, guid: f84fd253d9b40bf43b8f0d3f0d89da6f, type: 2}
+  - {fileID: 11400000, guid: ad2eb5538523a3940b888ce9410731e0, type: 2}
+  - {fileID: 11400000, guid: 7df0d8d4280d09d40bed7e1c5c91e667, type: 2}
+  - {fileID: 11400000, guid: 4192828ea11a5894f9e3d57936b0f220, type: 2}
+  - {fileID: 11400000, guid: a0a85f74723e7014e8dde27d0fe90a8e, type: 2}
+  - {fileID: 11400000, guid: 9ab3704f19cd1d541accc494b552d56b, type: 2}
 --- !u!114 &5947230153190115827
 MonoBehaviour:
   m_ObjectHideFlags: 0

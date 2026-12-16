@@ -22,8 +22,6 @@ public class Bomb : NetworkBehaviour
     // InitializeAndThrow is the method used for making instances of bombs.
     public void InitializeAndThrow(Vector2 throwVelocity, BombSO bombData)
     {
-        sr.color = bombData.color;
-        transform.localScale = bombData.scale;
         damage = bombData.damage;
         knockbackForce = bombData.knockback;
         aoeRadius = bombData.radius;
@@ -34,8 +32,17 @@ public class Bomb : NetworkBehaviour
             rb.linearVelocity = throwVelocity;
         }
 
+        InitalizeBombVisualsRpc(bombData.color, bombData.scale, timer);
+
         if (IsServer) { Invoke(nameof(Explode), bombData.explosionDelay); }
-        timer = bombData.explosionDelay;
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void InitalizeBombVisualsRpc(Color color, Vector3 scale, float explosionDelay)
+    {
+        sr.color = color;
+        transform.localScale = scale;
+        timer = explosionDelay;
 
         flash.StartFlashing();
     }

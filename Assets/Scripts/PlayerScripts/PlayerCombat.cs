@@ -7,6 +7,7 @@ public class PlayerCombat : NetworkBehaviour
 {
     [SerializeField] private GameObject bombPrefab;
     [SerializeField] private Vector2 throwForceRange;
+    [SerializeField] private BombSO[] bombTypes;
     public static event Action RequestToPlaceBomb;
     public static event Action RequestToThrowBomb;
     public static event Action UsedBomb;
@@ -14,7 +15,6 @@ public class PlayerCombat : NetworkBehaviour
     private bool canCombat = true;
     private Rigidbody2D rb;
     private float maxReach = 5f;
-    private BombSO selectedBombData;
 
     void Awake()
     {
@@ -103,31 +103,41 @@ public class PlayerCombat : NetworkBehaviour
 
     private void AttemptToPlaceBomb(bool canPlaceBomb, BombSO selectedBomb)
     {
+        if (!IsOwner) return;
+
         if (!canCombat || !canPlaceBomb) return;
 
-        selectedBombData = selectedBomb;
+        int bombIndex = Array.IndexOf(bombTypes, selectedBomb);
+        if (bombIndex == -1) return;
 
         GetComponent<AudioSource>().PlayOneShot(GameManager.instance.sfxController.GetAudioClip(SFX.placeBomb));
 
-        PlaceBombServerRpc();
+        PlaceBombServerRpc(bombIndex);
     }
 
     private void AttemptToThrowBomb(bool canThrowBomb, BombSO selectedBomb)
     {
-        if (!canCombat || !canThrowBomb) return;
+        if (!IsOwner) return;
 
-        selectedBombData = selectedBomb;
+        if (!canCombat || !canThrowBomb) return;
 
         var (throwVelocity, _) = GetStrengthAndVelocity();
 
+        int bombIndex = Array.IndexOf(bombTypes, selectedBomb);
+        if (bombIndex == -1) return;
+
         GetComponent<AudioSource>().PlayOneShot(GameManager.instance.sfxController.GetAudioClip(SFX.throwBomb));
 
-        ThrowBombServerRpc(rb.position, throwVelocity);
+        ThrowBombServerRpc(rb.position, throwVelocity, bombIndex);
     }
     
-    [ServerRpc]
-    private void PlaceBombServerRpc()
+    [Rpc(SendTo.Server)]
+    private void PlaceBombServerRpc(int bombIndex)
     {
+        if (bombIndex < 0 || bombIndex >= bombTypes.Length) return;
+
+        BombSO bombData = bombTypes[bombIndex];
+
         // If there's no existing bomb prefab, stop the script and return an error.
         if (bombPrefab == null)
         {
@@ -155,15 +165,19 @@ public class PlayerCombat : NetworkBehaviour
 
         if (bombComponent != null)
         {
-            bombComponent.InitializeAndThrow(Vector2.zero, selectedBombData);
+            bombComponent.InitializeAndThrow(Vector2.zero, bombData);
 
             UsedBomb?.Invoke();
         }
     }
 
-    [ServerRpc]
-    private void ThrowBombServerRpc(Vector2 spawnPosition, Vector2 throwVelocity)
+    [Rpc(SendTo.Server)]
+    private void ThrowBombServerRpc(Vector2 spawnPosition, Vector2 throwVelocity, int bombIndex)
     {
+        if (bombIndex < 0 || bombIndex >= bombTypes.Length) return;
+
+        BombSO bombData = bombTypes[bombIndex];
+
         if (bombPrefab == null)
         {
             Debug.LogError("There's no available bomb prefab.");
@@ -190,7 +204,7 @@ public class PlayerCombat : NetworkBehaviour
 
         if (bombComponent != null)
         {
-            bombComponent.InitializeAndThrow(throwVelocity, selectedBombData);
+            bombComponent.InitializeAndThrow(throwVelocity, bombData);
 
             UsedBomb?.Invoke();
         }
