@@ -115,7 +115,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3540647726
+  GlobalObjectIdHash: 120442791
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -205,6 +205,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a73b9fc49d98c5f47858aacb7aab872e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  staticRotationSpeed: 0
   rotationMultiplier: 70
 --- !u!114 &4441026394187529580
 MonoBehaviour:
@@ -223,6 +224,8 @@ MonoBehaviour:
   <knockbackForce>k__BackingField: 0
   <aoeRadius>k__BackingField: 0
   <timer>k__BackingField: 3
+  sr: {fileID: 5606808640045901291}
+  flash: {fileID: 1657532085846918739}
 --- !u!1 &6575769464805639065
 GameObject:
   m_ObjectHideFlags: 0
@@ -328,6 +331,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: beb866594b3b80249ba0bd603117fc89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BombFlash
+  bombScript: {fileID: 4441026394187529580}
   flashDuration: 0.2
   durationBetweenFlashes: 0.8
   bombTimer: 3

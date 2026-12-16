@@ -86,7 +86,11 @@ public class InventorySlot : MonoBehaviour
         amount--;
         SetAmount(amount, true);
 
-        if (amount <= 0 && !currentBomb.isUnlimited) RemoveBomb();
+        if (amount <= 0 && !currentBomb.isUnlimited)
+        {
+            RemoveBomb();
+            return;
+        }
 
         StartCoroutine(BombCooldown());
 

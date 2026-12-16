@@ -3,6 +3,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "BombType", menuName = "ScriptableObjects/Bomb Types")]
 public class BombSO : ScriptableObject
 {
+    [field: SerializeField] public Color color { get; private set; }
+    [field: SerializeField] public Vector3 scale { get; private set; }
     [field: SerializeField] public Sprite icon { get; private set; }
     [field: SerializeField] public int baseAmount { get; private set; }
     [field: SerializeField] public bool isUnlimited { get; private set; }

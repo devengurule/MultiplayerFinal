@@ -6,7 +6,9 @@ public class Bomb : NetworkBehaviour
     [field: SerializeField] public int damage { get; private set; }
     [field: SerializeField] public float knockbackForce { get; private set; }
     [field: SerializeField] public float aoeRadius { get; private set; }
-    [field: SerializeField] public float timer { get; private set; } = 3f;
+    [field: SerializeField] public float timer { get; private set; }
+    [SerializeField] public SpriteRenderer sr;
+    [SerializeField] public BombFlash flash;
     private GameObject Explosion;
     private Rigidbody2D rb;
 
@@ -24,6 +26,8 @@ public class Bomb : NetworkBehaviour
     // InitializeAndThrow is the method used for making instances of bombs.
     public void InitializeAndThrow(Vector2 throwVelocity, BombSO bombData)
     {
+        sr.color = bombData.color;
+        transform.localScale = bombData.scale;
         damage = bombData.damage;
         knockbackForce = bombData.knockback;
         aoeRadius = bombData.radius;
@@ -32,6 +36,8 @@ public class Bomb : NetworkBehaviour
         {
             rb.linearVelocity = throwVelocity;
         }
+
+        flash.StartFlashing();
     }
 
     private void Explode()

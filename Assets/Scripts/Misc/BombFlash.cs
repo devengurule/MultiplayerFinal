@@ -4,9 +4,11 @@ using UnityEngine;
 
 public class BombFlash : MonoBehaviour
 {
+    [SerializeField] private Bomb bombScript;
     [SerializeField] private float flashDuration = 0.2f;
     [SerializeField] private float durationBetweenFlashes = 1f;
     [SerializeField] private float bombTimer = 3f;
+
     private Color white;
     private Color originalColor;
     private SpriteRenderer sr;
@@ -14,19 +16,23 @@ public class BombFlash : MonoBehaviour
     private float timer;
     private float minFlashDur = 0.1f;
     private float maxFlashDur = 1f;
+    private bool canFlash;
 
-    private void Awake()
+    public void StartFlashing()
     {
         sr = GetComponent<SpriteRenderer>();
         originalColor = sr.color;
         white = Color.white;
-        Bomb bombScript = Resources.Load<Bomb>("Bomb");
 
         if (bombScript.timer != 0 && bombScript != null) { bombTimer = bombScript.timer; }
 
+        canFlash = true;
     }
+
     private void Update()
     {
+        if (!canFlash) return;
+
         timer += Time.deltaTime;
 
         if (timer >= durationBetweenFlashes && flashRoutine == null)

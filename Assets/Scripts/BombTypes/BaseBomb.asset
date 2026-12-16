@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1273aa92956f8de40be0f42b7f120f76, type: 3}
   m_Name: BaseBomb
   m_EditorClassIdentifier: Assembly-CSharp::BombSO
+  <color>k__BackingField: {r: 0.84313726, g: 0.1882353, b: 0.1882353, a: 1}
+  <scale>k__BackingField: {x: 1, y: 1, z: 1}
   <icon>k__BackingField: {fileID: -2613247888821195678, guid: e9e2f4ffc8d7af747bfccb39198d2923, type: 3}
   <baseAmount>k__BackingField: 6
   <isUnlimited>k__BackingField: 1
@@ -19,5 +21,5 @@ MonoBehaviour:
   <radius>k__BackingField: 1
   <knockback>k__BackingField: 15
   <explosionDelay>k__BackingField: 3
-  <cooldown>k__BackingField: 0
+  <cooldown>k__BackingField: 0.25
   <recharge>k__BackingField: 2

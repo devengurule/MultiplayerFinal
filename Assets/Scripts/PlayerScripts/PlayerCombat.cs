@@ -5,12 +5,12 @@ using UnityEngine.InputSystem;
 
 public class PlayerCombat : NetworkBehaviour
 {
+    [SerializeField] private GameObject bombPrefab;
     [SerializeField] private Vector2 throwForceRange;
     public static event Action RequestToPlaceBomb;
     public static event Action RequestToThrowBomb;
     public static event Action UsedBomb;
     private Controls controls;
-    private BombReadyLogic brl;
     private bool canCombat = true;
     private Rigidbody2D rb;
     private float maxReach = 5f;
@@ -20,7 +20,6 @@ public class PlayerCombat : NetworkBehaviour
     {
         controls = new Controls();
         rb = GetComponent<Rigidbody2D>();
-        brl = GetComponent<BombReadyLogic>();
     }
 
     public override void OnNetworkSpawn()
@@ -124,10 +123,6 @@ public class PlayerCombat : NetworkBehaviour
     [ServerRpc]
     private void PlaceBombServerRpc()
     {
-        // Locate and use the bomb prefab in the Resources folder.*
-        //*(May need to be changed later.)
-        GameObject bombPrefab = Resources.Load<GameObject>("Bomb");
-
         // If there's no existing bomb prefab, stop the script and return an error.
         if (bombPrefab == null)
         {
@@ -164,8 +159,6 @@ public class PlayerCombat : NetworkBehaviour
     [ServerRpc]
     private void ThrowBombServerRpc(Vector2 spawnPosition, Vector2 throwVelocity)
     {
-        GameObject bombPrefab = Resources.Load<GameObject>("Bomb");
-
         if (bombPrefab == null)
         {
             Debug.LogError("There's no available bomb prefab.");
