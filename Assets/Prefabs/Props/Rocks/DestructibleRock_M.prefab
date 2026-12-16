@@ -70,7 +70,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5788428737146570138, guid: 29eabf3732efe5e45b4470e1db2cbb88, type: 3}
       propertyPath: m_Name
-      value: DestructibleRock_M Variant
+      value: DestructibleRock_M
+      objectReference: {fileID: 0}
+    - target: {fileID: 8878392628602112977, guid: 29eabf3732efe5e45b4470e1db2cbb88, type: 3}
+      propertyPath: MaxHp
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

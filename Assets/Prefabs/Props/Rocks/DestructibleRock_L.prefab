@@ -8,9 +8,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1887189376418444751, guid: 56e6b66ac4c662b4cbbda639b14da68c, type: 3}
+      propertyPath: MaxHp
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 3554016271223864196, guid: 56e6b66ac4c662b4cbbda639b14da68c, type: 3}
       propertyPath: m_Name
-      value: DestructibleRock_L Variant
+      value: DestructibleRock_L
       objectReference: {fileID: 0}
     - target: {fileID: 7135111168908422458, guid: 56e6b66ac4c662b4cbbda639b14da68c, type: 3}
       propertyPath: m_LocalScale.x
@@ -62,11 +66,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7413748179741349953, guid: 56e6b66ac4c662b4cbbda639b14da68c, type: 3}
       propertyPath: m_InScenePlaced
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7413748179741349953, guid: 56e6b66ac4c662b4cbbda639b14da68c, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 4078191208
+      value: 605989230
       objectReference: {fileID: 0}
     - target: {fileID: 7413748179741349953, guid: 56e6b66ac4c662b4cbbda639b14da68c, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash

@@ -1,10 +1,14 @@
+using System;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class BombCollectible : NetworkBehaviour
 {
     [SerializeField] private Dictionary<BombSO, int> bombList = new Dictionary<BombSO, int>();
+
+    public static event Action CollectibleCollected;
 
     public BombSO GetBomb()
     {
@@ -39,6 +43,7 @@ public class BombCollectible : NetworkBehaviour
     {
         if (NetworkObject != null && NetworkObject.IsSpawned)
         {
+            CollectibleCollected?.Invoke();
             NetworkObject.Despawn(false);
             Destroy(gameObject);
         }

@@ -84,8 +84,8 @@ SpriteMask:
   m_MaskAlphaCutoff: 0.12
   m_FrontSortingLayerID: -1627295205
   m_BackSortingLayerID: -1627295205
-  m_FrontSortingLayer: 1
-  m_BackSortingLayer: 1
+  m_FrontSortingLayer: -1
+  m_BackSortingLayer: -1
   m_FrontSortingOrder: 10
   m_BackSortingOrder: 0
   m_IsCustomRangeActive: 1
@@ -175,8 +175,8 @@ SpriteMask:
   m_MaskAlphaCutoff: 0.12
   m_FrontSortingLayerID: -1627295205
   m_BackSortingLayerID: -1627295205
-  m_FrontSortingLayer: 1
-  m_BackSortingLayer: 1
+  m_FrontSortingLayer: -1
+  m_BackSortingLayer: -1
   m_FrontSortingOrder: 10
   m_BackSortingOrder: 0
   m_IsCustomRangeActive: 1
@@ -299,8 +299,8 @@ SpriteMask:
   m_MaskAlphaCutoff: 0.12
   m_FrontSortingLayerID: -1627295205
   m_BackSortingLayerID: -1627295205
-  m_FrontSortingLayer: 1
-  m_BackSortingLayer: 1
+  m_FrontSortingLayer: -1
+  m_BackSortingLayer: -1
   m_FrontSortingOrder: 10
   m_BackSortingOrder: 0
   m_IsCustomRangeActive: 1
@@ -425,8 +425,8 @@ SpriteMask:
   m_MaskAlphaCutoff: 0.12
   m_FrontSortingLayerID: -1627295205
   m_BackSortingLayerID: -1627295205
-  m_FrontSortingLayer: 1
-  m_BackSortingLayer: 1
+  m_FrontSortingLayer: -1
+  m_BackSortingLayer: -1
   m_FrontSortingOrder: 10
   m_BackSortingOrder: 0
   m_IsCustomRangeActive: 1
@@ -516,8 +516,8 @@ SpriteMask:
   m_MaskAlphaCutoff: 0.12
   m_FrontSortingLayerID: -1627295205
   m_BackSortingLayerID: -1627295205
-  m_FrontSortingLayer: 1
-  m_BackSortingLayer: 1
+  m_FrontSortingLayer: -1
+  m_BackSortingLayer: -1
   m_FrontSortingOrder: 10
   m_BackSortingOrder: 0
   m_IsCustomRangeActive: 1
@@ -607,8 +607,8 @@ SpriteMask:
   m_MaskAlphaCutoff: 0.12
   m_FrontSortingLayerID: -1627295205
   m_BackSortingLayerID: -1627295205
-  m_FrontSortingLayer: 1
-  m_BackSortingLayer: 1
+  m_FrontSortingLayer: -1
+  m_BackSortingLayer: -1
   m_FrontSortingOrder: 10
   m_BackSortingOrder: 0
   m_IsCustomRangeActive: 1
@@ -698,8 +698,8 @@ SpriteMask:
   m_MaskAlphaCutoff: 0.12
   m_FrontSortingLayerID: -1627295205
   m_BackSortingLayerID: -1627295205
-  m_FrontSortingLayer: 1
-  m_BackSortingLayer: 1
+  m_FrontSortingLayer: -1
+  m_BackSortingLayer: -1
   m_FrontSortingOrder: 10
   m_BackSortingOrder: 0
   m_IsCustomRangeActive: 1
@@ -789,8 +789,8 @@ SpriteMask:
   m_MaskAlphaCutoff: 0.12
   m_FrontSortingLayerID: -1627295205
   m_BackSortingLayerID: -1627295205
-  m_FrontSortingLayer: 1
-  m_BackSortingLayer: 1
+  m_FrontSortingLayer: -1
+  m_BackSortingLayer: -1
   m_FrontSortingOrder: 10
   m_BackSortingOrder: 0
   m_IsCustomRangeActive: 1
@@ -880,7 +880,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1627295205
-  m_SortingLayer: 1
+  m_SortingLayer: -1
   m_SortingOrder: 5
   m_MaskInteraction: 2
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
@@ -970,7 +970,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestructibleObject
   ShowTopMostFoldoutHeaderGroup: 1
-  MaxHp: 3
+  MaxHp: 2
   cracksA: {fileID: 4256277539149771058}
   cracksB: {fileID: 2577999845535653027}
   cracksC: {fileID: 7004190367877740017}
@@ -1058,8 +1058,8 @@ SpriteMask:
   m_MaskAlphaCutoff: 0.12
   m_FrontSortingLayerID: -1627295205
   m_BackSortingLayerID: -1627295205
-  m_FrontSortingLayer: 1
-  m_BackSortingLayer: 1
+  m_FrontSortingLayer: -1
+  m_BackSortingLayer: -1
   m_FrontSortingOrder: 10
   m_BackSortingOrder: 0
   m_IsCustomRangeActive: 1
