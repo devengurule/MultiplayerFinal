@@ -58,12 +58,6 @@ public class Bomb : NetworkBehaviour
         NetworkObject.Despawn(true);
     }
 
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, aoeRadius);
-    }
-
     // This handles the explosion animation, which is purely client-side.
     [Rpc(SendTo.ClientsAndHost)]
     private void ExplosionAnimClientRpc(Vector2 blastPosition, Vector3 radius)

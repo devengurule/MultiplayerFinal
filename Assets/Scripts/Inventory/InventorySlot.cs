@@ -4,11 +4,12 @@ using UnityEngine.UI;
 
 public class InventorySlot : MonoBehaviour
 {
-    [SerializeField] private Slot slotId;
+    [field: SerializeField] public Slot slotId { get; private set; }
     [SerializeField] private Image iSprite;
     [SerializeField] private Image refillImage;
-    [SerializeField] private GameObject highlight;
+    [field: SerializeField] public GameObject highlight { get; private set; }
     [SerializeField] private TMP_Text iAmount;
+    [SerializeField] private BombSO currentBomb;
 
     private void Start()
     {
@@ -16,11 +17,6 @@ public class InventorySlot : MonoBehaviour
         refillImage.fillAmount = 0;
         highlight.SetActive(true);
         iAmount.text = "0";
-    }
-
-    public void ToggleHighlight(bool toggle)
-    {
-        highlight.SetActive(toggle);
     }
 
     public void SetRefill(float precent)
@@ -33,9 +29,15 @@ public class InventorySlot : MonoBehaviour
         iAmount.text = amount.ToString();
     }
 
-    public void SetItemSprite(Sprite itemSprite, bool isEnabled)
+    private void SetItemSprite(Sprite itemSprite, bool isEnabled)
     {
         iSprite.sprite = itemSprite;
         iSprite.enabled = isEnabled;
+    }
+
+    public void SetBomb(BombSO newBomb)
+    {
+        SetItemSprite(newBomb.icon, true);
+
     }
 }

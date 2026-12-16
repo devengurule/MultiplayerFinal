@@ -12,4 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1273aa92956f8de40be0f42b7f120f76, type: 3}
   m_Name: NormalBomb
   m_EditorClassIdentifier: Assembly-CSharp::BombSO
-  damage: 0
+  <icon>k__BackingField: {fileID: -2613247888821195678, guid: e9e2f4ffc8d7af747bfccb39198d2923, type: 3}
+  <baseAmount>k__BackingField: 0
+  <isUnlimited>k__BackingField: 0
+  <damage>k__BackingField: 0
+  <knockback>k__BackingField: 0
+  <cooldown>k__BackingField: 0
